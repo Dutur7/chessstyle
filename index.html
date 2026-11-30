@@ -1077,7 +1077,6 @@
 
   function syncUserToCloud() { broadcastMyPresence(); }
 /* 🔴🔴🔴 6.2А-1 ЧАСТЬ — КОНЕЦ 🔴🔴🔴 */
-
 /* 🔴🔴🔴 6.2А-2.1 ЧАСТЬ — НАЧАЛО (ЗАЯВКИ В ДРУЗЬЯ, ЧАТ И ВЫЗОВ НА СЕТЕВУЮ ПАРТИЮ) 🔴🔴🔴 */
   function getSocialStore() {
     if (!user) return { friends: [], requests: [], chats: {}, unread: 0 };
@@ -1095,7 +1094,7 @@
     const badge = document.getElementById('friendsBadge');
     if (!badge) return;
     const s = getSocialStore();
-    const total = (s.requests?.length || 0) + (s.unread || 0);
+    const total = (s.requests?.length || 0) + (s.unread || 0) + (incomingChallenge ? 1 : 0);
     if (total > 0) {
       badge.innerText = total;
       badge.classList.remove('hidden');
@@ -1160,7 +1159,7 @@
   function sendGameChallenge(targetName) {
     const partner = targetName || activeChatPartner;
     if (!partner || !user) return;
-    const roomId = "match_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
+    const roomId = "m_" + Date.now();
     const timeStr = new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
 
     const s = getSocialStore();
@@ -1168,12 +1167,16 @@
     s.chats[partner].push({ from: user.username, text: "⚔️ Вы бросили вызов на партию!", isChallenge: true, roomId, time: timeStr });
     saveSocialStore(s);
 
-    mqttPublish(MQTT_PREFIX + "inbox/" + encodeURIComponent(partner), {
+    const payload = {
       type: 'game_challenge',
       from: user.username,
       roomId,
       time: timeStr
-    }, false);
+    };
+
+    // Отправляем вызов дважды с интервалом 400 мс для 100% доставки
+    mqttPublish(MQTT_PREFIX + "inbox/" + encodeURIComponent(partner), payload, false);
+    setTimeout(() => mqttPublish(MQTT_PREFIX + "inbox/" + encodeURIComponent(partner), payload, false), 400);
 
     startNetworkMatch(partner, roomId, 'w');
   }
@@ -1181,7 +1184,9 @@
   function acceptIncomingChallenge(fromName, roomId) {
     const challenger = fromName || incomingChallenge?.from;
     const room = roomId || incomingChallenge?.roomId;
+    incomingChallenge = null;
     dismissChallengeToast();
+    updateFriendsBadge();
     if (!challenger || !room) return;
 
     mqttPublish(MQTT_PREFIX + "inbox/" + encodeURIComponent(challenger), {
@@ -1241,8 +1246,7 @@
   }
 /* 🔴🔴🔴 6.2А-2.1 ЧАСТЬ — КОНЕЦ 🔴🔴🔴 */
 
-
-/* 🔴🔴🔴 6.2А-2.2А ЧАСТЬ — НАЧАЛО (ПРИЕМ СЕТЕВЫХ ПАКЕТОВ И ХОДОВ) 🔴🔴🔴 */
+//* 🔴🔴🔴 6.2А-2.2А ЧАСТЬ — НАЧАЛО (ПРИЕМ СЕТЕВЫХ ПАКЕТОВ И ХОДОВ) 🔴🔴🔴 */
   function handleIncomingMqttMessage(topic, data) {
     if (!data) return;
 
@@ -1257,7 +1261,7 @@
       return;
     }
 
-    // 2. Личные сообщения в наш почтовый ящик (проверяем оба варианта кодировки ника)
+    // 2. Личные сообщения в наш почтовый ящик
     if (user && topic.startsWith(MQTT_PREFIX + "inbox/")) {
       const rawTarget = topic.slice((MQTT_PREFIX + "inbox/").length);
       let decodedTarget = rawTarget;
@@ -1298,15 +1302,23 @@
 
       if (data.type === 'game_challenge' && data.from !== user.username) {
         if (!s.chats[data.from]) s.chats[data.from] = [];
+        // Защита от повторного добавления при двойной отправке пакета
+        if (s.chats[data.from].some(m => m.roomId === data.roomId)) return;
+
         s.chats[data.from].push({ from: data.from, text: `⚔️ ${data.from} вызывает вас на партию!`, isChallenge: true, roomId: data.roomId, time: data.time });
         s.unread = (s.unread || 0) + 1;
+        incomingChallenge = { from: data.from, roomId: data.roomId };
         saveSocialStore(s);
         playNotifyPop();
 
-        incomingChallenge = { from: data.from, roomId: data.roomId };
-        document.getElementById('challengeToastText').innerText = `Игрок ${data.from} вызывает вас на партию по сети!`;
-        document.getElementById('challengeToast').classList.remove('hidden');
-        if (!document.getElementById('viewFriends').classList.contains('hidden')) renderChatMessages();
+        const toast = document.getElementById('challengeToast');
+        if (toast) {
+          document.getElementById('challengeToastText').innerText = `Игрок ${data.from} вызывает вас на партию по сети!`;
+          toast.classList.remove('hidden');
+        }
+        if (!document.getElementById('viewFriends').classList.contains('hidden')) {
+          openChatWith(data.from);
+        }
       }
 
       if (data.type === 'challenge_accepted' && wsMode === 'net' && data.roomId === netMatchRoom) {
@@ -1351,6 +1363,7 @@
     wsMode = 'lesson';
   }
 /* 🔴🔴🔴 6.2А-2.2А ЧАСТЬ — КОНЕЦ 🔴🔴🔴 */
+
 
 /* 🔴🔴🔴 6.2А-2.2Б ЧАСТЬ — НАЧАЛО (ОТРИСОВКА ЭКРАНА ДРУЗЕЙ, ЧАТА И ИГРОКОВ) 🔴🔴🔴 */
   function renderFriendsView() {

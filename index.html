@@ -918,12 +918,10 @@
 /* 🔴🔴🔴 6.1Б ЧАСТЬ — КОНЕЦ 🔴🔴🔴 */
 
 
-/* 🔴🔴🔴 6.2А-1 ЧАСТЬ — НАЧАЛО (MQTT СЕТЬ: ИГРОКИ, ДРУЗЬЯ, ЧАТ И ХОДЫ ПО СЕТИ) 🔴🔴🔴 */
+/* 🔴🔴🔴 6.2А-1 ЧАСТЬ — НАЧАЛО (ЕДИНЫЙ MQTT СЕРВЕР ДЛЯ ВСЕХ УСТРОЙСТВ) 🔴🔴🔴 */
   const MQTT_PREFIX = "chessstyle_academy_v3/";
   const MQTT_BROKERS = [
-    "wss://broker.emqx.io:8084/mqtt",
-    "wss://://hivemq.com",
-    "wss://test.mosquitto.org:8081/mqtt"
+    "wss://://hivemq.com"
   ];
   let brokerIdx = 0;
   let onlinePeers = {};
@@ -980,17 +978,13 @@
 
   function initZeroConfigNetwork() {
     if (mqttWs && (mqttWs.readyState === WebSocket.OPEN || mqttWs.readyState === WebSocket.CONNECTING)) return;
-    const currentUrl = MQTT_BROKERS.at(brokerIdx % MQTT_BROKERS.length);
+    const currentUrl = MQTT_BROKERS.at(0);
     const st = document.getElementById('cloudSyncStatus');
-    if (st && !mqttConnected) st.innerText = `⏳ Подключение (сервер ${(brokerIdx % MQTT_BROKERS.length) + 1}/3)...`;
+    if (st && !mqttConnected) st.innerText = '⏳ Подключение к общему серверу...';
 
     try {
       mqttWs = new WebSocket(currentUrl, "mqtt");
       mqttWs.binaryType = "arraybuffer";
-
-      const connectTimeout = setTimeout(() => {
-        if (!mqttConnected && mqttWs) mqttWs.close();
-      }, 5000);
 
       mqttWs.onopen = () => {
         const clientId = "cs_" + Math.random().toString(36).slice(2, 10);
@@ -1006,10 +1000,9 @@
         const packetType = firstByte >> 4;
 
         if (packetType === 2) {
-          clearTimeout(connectTimeout);
           mqttConnected = true;
           const stEl = document.getElementById('cloudSyncStatus');
-          if (stEl) stEl.innerText = '🌐 Сеть подключена (Все устройства)';
+          if (stEl) stEl.innerText = '🌐 Сеть подключена (Единый сервер)';
 
           mqttSubscribe(MQTT_PREFIX + "players/#", 1);
           if (user) {
@@ -1040,18 +1033,12 @@
         }
       };
 
-      mqttWs.onerror = () => { clearTimeout(connectTimeout); };
-
       mqttWs.onclose = () => {
-        clearTimeout(connectTimeout);
-        const wasConnected = mqttConnected;
         mqttConnected = false;
-        if (!wasConnected) brokerIdx++;
-        setTimeout(initZeroConfigNetwork, 1500);
+        setTimeout(initZeroConfigNetwork, 2000);
       };
     } catch (e) {
-      brokerIdx++;
-      setTimeout(initZeroConfigNetwork, 2000);
+      setTimeout(initZeroConfigNetwork, 3000);
     }
   }
 
@@ -1085,10 +1072,11 @@
     } else {
       initZeroConfigNetwork();
     }
-  }, 8000);
+  }, 5000);
 
   function syncUserToCloud() { broadcastMyPresence(); }
 /* 🔴🔴🔴 6.2А-1 ЧАСТЬ — КОНЕЦ 🔴🔴🔴 */
+
 /* 🔴🔴🔴 6.2А-2.1 ЧАСТЬ — НАЧАЛО (ЗАЯВКИ В ДРУЗЬЯ, ЧАТ И ВЫЗОВ НА СЕТЕВУЮ ПАРТИЮ) 🔴🔴🔴 */
   function getSocialStore() {
     if (!user) return { friends: [], requests: [], chats: {}, unread: 0 };

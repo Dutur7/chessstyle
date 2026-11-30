@@ -992,7 +992,6 @@
         const buf = new Uint8Array(evt.data);
         let offset = 0;
 
-        // Разбираем каждый MQTT-пакет строго по его точной длине remLen
         while (offset < buf.length) {
           const firstByte = buf.at(offset);
           const packetType = firstByte >> 4;
@@ -1012,10 +1011,8 @@
             const stEl = document.getElementById('cloudSyncStatus');
             if (stEl) stEl.innerText = '🌐 Сеть подключена (Единый сервер)';
 
-            mqttSubscribe(MQTT_PREFIX + "players/#", 1);
-            if (user) {
-              mqttSubscribe(MQTT_PREFIX + "inbox/" + encodeURIComponent(user.username), 2);
-            }
+            // Подписываемся сразу на весь канал академии (#) — и игроки, и заявки, и чат, и ходы!
+            mqttSubscribe(MQTT_PREFIX + "#", 1);
             broadcastMyPresence();
             if (!document.getElementById('viewPlayers').classList.contains('hidden')) renderPlayersTable();
           }
@@ -1066,7 +1063,6 @@
     cached[user.username] = myData;
     localStorage.setItem('chessstyle_global_cache', JSON.stringify(cached));
 
-    // Публикуем живой сигнал присутствия каждые 4 секунды
     mqttPublish(MQTT_PREFIX + "players/" + encodeURIComponent(user.username), myData, false);
   }
 
@@ -1261,8 +1257,13 @@
       return;
     }
 
-    // 2. Личные сообщения в наш почтовый ящик
-    if (user && topic === MQTT_PREFIX + "inbox/" + encodeURIComponent(user.username)) {
+    // 2. Личные сообщения в наш почтовый ящик (проверяем оба варианта кодировки ника)
+    if (user && topic.startsWith(MQTT_PREFIX + "inbox/")) {
+      const rawTarget = topic.slice((MQTT_PREFIX + "inbox/").length);
+      let decodedTarget = rawTarget;
+      try { decodedTarget = decodeURIComponent(rawTarget); } catch (e) {}
+
+      if (decodedTarget !== user.username && rawTarget !== user.username) return;
       const s = getSocialStore();
 
       if (data.type === 'friend_req' && data.from !== user.username) {
@@ -1350,6 +1351,7 @@
     wsMode = 'lesson';
   }
 /* 🔴🔴🔴 6.2А-2.2А ЧАСТЬ — КОНЕЦ 🔴🔴🔴 */
+
 /* 🔴🔴🔴 6.2А-2.2Б ЧАСТЬ — НАЧАЛО (ОТРИСОВКА ЭКРАНА ДРУЗЕЙ, ЧАТА И ИГРОКОВ) 🔴🔴🔴 */
   function renderFriendsView() {
     const s = getSocialStore();

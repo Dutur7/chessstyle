@@ -916,13 +916,9 @@
   let calScore = 0;
   let boardFlipped = false;
 /* 🔴🔴🔴 6.1Б ЧАСТЬ — КОНЕЦ 🔴🔴🔴 */
-
-/* 🔴🔴🔴 6.2А-1 ЧАСТЬ — НАЧАЛО (ЕДИНЫЙ MQTT СЕРВЕР MOSQUITTO ДЛЯ ВСЕХ УСТРОЙСТВ) 🔴🔴🔴 */
-  const MQTT_PREFIX = "chessstyle_academy_v3/";
-  const MQTT_BROKERS = [
-    "wss://test.mosquitto.org:8081/mqtt"
-  ];
-  let brokerIdx = 0;
+/* 🔴🔴🔴 6.2А-1 ЧАСТЬ — НАЧАЛО (ЕДИНЫЙ MQTT СЕРВЕР И ТОЧНЫЙ РАЗБОР ПАКЕТОВ) 🔴🔴🔴 */
+  const MQTT_PREFIX = "chessstyle_academy_v4/";
+  const MQTT_BROKER_URL = "wss://test.mosquitto.org:8081/mqtt";
   let onlinePeers = {};
   let mqttWs = null;
   let mqttConnected = false;
@@ -977,12 +973,11 @@
 
   function initZeroConfigNetwork() {
     if (mqttWs && (mqttWs.readyState === WebSocket.OPEN || mqttWs.readyState === WebSocket.CONNECTING)) return;
-    const currentUrl = MQTT_BROKERS.at(0);
     const st = document.getElementById('cloudSyncStatus');
-    if (st && !mqttConnected) st.innerText = '⏳ Подключение к общему серверу...';
+    if (st && !mqttConnected) st.innerText = '⏳ Подключение к серверу...';
 
     try {
-      mqttWs = new WebSocket(currentUrl, "mqtt");
+      mqttWs = new WebSocket(MQTT_BROKER_URL, "mqtt");
       mqttWs.binaryType = "arraybuffer";
 
       mqttWs.onopen = () => {
@@ -995,40 +990,50 @@
 
       mqttWs.onmessage = (evt) => {
         const buf = new Uint8Array(evt.data);
-        const firstByte = buf.at(0);
-        const packetType = firstByte >> 4;
+        let offset = 0;
 
-        if (packetType === 2) {
-          mqttConnected = true;
-          const stEl = document.getElementById('cloudSyncStatus');
-          if (stEl) stEl.innerText = '🌐 Сеть подключена (Единый сервер)';
+        // Разбираем каждый MQTT-пакет строго по его точной длине remLen
+        while (offset < buf.length) {
+          const firstByte = buf.at(offset);
+          const packetType = firstByte >> 4;
+          let idx = offset + 1, mult = 1, remLen = 0;
 
-          mqttSubscribe(MQTT_PREFIX + "players/#", 1);
-          if (user) {
-            mqttSubscribe(MQTT_PREFIX + "inbox/" + encodeURIComponent(user.username), 2);
-          }
-          broadcastMyPresence();
-          if (!document.getElementById('viewPlayers').classList.contains('hidden')) renderPlayersTable();
-        }
-
-        if (packetType === 3) {
-          let idx = 1, mult = 1, remLen = 0;
-          while (true) {
+          while (idx < buf.length) {
             const b = buf.at(idx++);
             remLen += (b & 127) * mult;
             if ((b & 128) === 0) break;
             mult *= 128;
           }
-          const topicLen = (buf.at(idx) << 8) | buf.at(idx + 1);
-          const topic = new TextDecoder().decode(buf.slice(idx + 2, idx + 2 + topicLen));
-          idx += 2 + topicLen;
-          if ((firstByte & 0x06) > 0) idx += 2;
 
-          const jsonText = new TextDecoder().decode(buf.slice(idx));
-          try {
-            const data = JSON.parse(jsonText);
-            handleIncomingMqttMessage(topic, data);
-          } catch (e) {}
+          const packetEnd = idx + remLen;
+
+          if (packetType === 2) {
+            mqttConnected = true;
+            const stEl = document.getElementById('cloudSyncStatus');
+            if (stEl) stEl.innerText = '🌐 Сеть подключена (Единый сервер)';
+
+            mqttSubscribe(MQTT_PREFIX + "players/#", 1);
+            if (user) {
+              mqttSubscribe(MQTT_PREFIX + "inbox/" + encodeURIComponent(user.username), 2);
+            }
+            broadcastMyPresence();
+            if (!document.getElementById('viewPlayers').classList.contains('hidden')) renderPlayersTable();
+          }
+
+          if (packetType === 3 && packetEnd <= buf.length) {
+            const topicLen = (buf.at(idx) << 8) | buf.at(idx + 1);
+            const topic = new TextDecoder().decode(buf.slice(idx + 2, idx + 2 + topicLen));
+            let payloadStart = idx + 2 + topicLen;
+            if ((firstByte & 0x06) > 0) payloadStart += 2;
+
+            const jsonText = new TextDecoder().decode(buf.slice(payloadStart, packetEnd));
+            try {
+              const data = JSON.parse(jsonText);
+              handleIncomingMqttMessage(topic, data);
+            } catch (e) {}
+          }
+
+          offset = packetEnd;
         }
       };
 
@@ -1061,7 +1066,8 @@
     cached[user.username] = myData;
     localStorage.setItem('chessstyle_global_cache', JSON.stringify(cached));
 
-    mqttPublish(MQTT_PREFIX + "players/" + encodeURIComponent(user.username), myData, true);
+    // Публикуем живой сигнал присутствия каждые 4 секунды
+    mqttPublish(MQTT_PREFIX + "players/" + encodeURIComponent(user.username), myData, false);
   }
 
   setInterval(() => {
@@ -1071,7 +1077,7 @@
     } else {
       initZeroConfigNetwork();
     }
-  }, 5000);
+  }, 4000);
 
   function syncUserToCloud() { broadcastMyPresence(); }
 /* 🔴🔴🔴 6.2А-1 ЧАСТЬ — КОНЕЦ 🔴🔴🔴 */

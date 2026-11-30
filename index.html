@@ -917,11 +917,10 @@
   let boardFlipped = false;
 /* 🔴🔴🔴 6.1Б ЧАСТЬ — КОНЕЦ 🔴🔴🔴 */
 
-
-/* 🔴🔴🔴 6.2А-1 ЧАСТЬ — НАЧАЛО (ЕДИНЫЙ MQTT СЕРВЕР ДЛЯ ВСЕХ УСТРОЙСТВ) 🔴🔴🔴 */
+/* 🔴🔴🔴 6.2А-1 ЧАСТЬ — НАЧАЛО (ЕДИНЫЙ MQTT СЕРВЕР MOSQUITTO ДЛЯ ВСЕХ УСТРОЙСТВ) 🔴🔴🔴 */
   const MQTT_PREFIX = "chessstyle_academy_v3/";
   const MQTT_BROKERS = [
-    "wss://://hivemq.com"
+    "wss://test.mosquitto.org:8081/mqtt"
   ];
   let brokerIdx = 0;
   let onlinePeers = {};

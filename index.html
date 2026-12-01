@@ -2654,7 +2654,7 @@
   }
 
   function loadNextRushPuzzle() {
-    rushCurrentPuzzle = RUSH_PUZZLES.at(rushScore % RUSH_PUZZLES.length];
+    rushCurrentPuzzle = RUSH_PUZZLES.at(rushScore % RUSH_PUZZLES.length);
     game.load(rushCurrentPuzzle.fen);
     playerColor = game.turn();
     boardFlipped = (playerColor === 'b');
@@ -3133,3 +3133,4 @@
 </body>
 </html>
 <!-- 🔴🔴🔴 9Б ЧАСТЬ — КОНЕЦ (ФАЙЛ ПОЛНОСТЬЮ ЗАВЕРШЕН) 🔴🔴🔴 -->
+6

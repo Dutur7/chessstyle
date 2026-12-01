@@ -2995,7 +2995,6 @@
     let delta = 0;
     if (result === 'win') delta = kStep;
     else if (result === 'loss') delta = -Math.round(kStep * 0.85);
-    else delta = 0;
 
     user.arenaElo = Math.max(300, (user.arenaElo || 800) + delta);
     user.arenaGames = (user.arenaGames || 0) + 1;
@@ -3047,7 +3046,6 @@
     `;
   }
 
-  // ЭКРАН ПОШАГОВОГО АНАЛИЗА ЗАВЕРШЕННОЙ ПАРТИИ
   let analysisStepIdx = 0;
 
   function openGameAnalysis() {

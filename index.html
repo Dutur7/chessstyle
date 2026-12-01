@@ -45,7 +45,7 @@
 /* 🔴🔴🔴 1 ЧАСТЬ — КОНЕЦ 🔴🔴🔴 -->
 
 
-<!-- 🔴🔴🔴 2 ЧАСТЬ — НАЧАЛО (СТИЛИ ДАШБОРДА, СЕТКИ УРОКОВ, ДОСКИ И ПАНЕЛИ ТРЕНЕРА) 🔴🔴🔴 -->
+<!-- 🔴🔴🔴 2 ЧАСТЬ — НАЧАЛО (СТИЛИ ДАШБОРДА, ДОСКИ, ЧАСОВ, АНАЛИЗА И МОБИЛЬНАЯ АДАПТАЦИЯ) 🔴🔴🔴 -->
     /* ДАШБОРД И КАРТОЧКИ УРОКОВ */
     .dashboard-header { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; margin-bottom: 24px; }
     .style-bars { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
@@ -92,7 +92,13 @@
     /* СЛОЙ СТРЕЛОК */
     .arrow-layer { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 10; }
 
-    /* ПАНЕЛЬ ТРЕНЕРА СПРАВА */
+    /* ШАХМАТНЫЕ ЧАСЫ */
+    .clocks-bar { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+    .clock-box { flex: 1; background: #1f1d1b; border: 1px solid #3d3a36; border-radius: 8px; padding: 8px 12px; display: flex; justify-content: space-between; align-items: center; font-weight: 800; font-size: 16px; color: #888; }
+    .clock-box.active-clock { border-color: var(--green-btn); background: #2c3524; color: #fff; }
+    .clock-box.low-time { border-color: #ef4444; background: #3f1d1d; color: #fca5a5; }
+
+    /* ПАНЕЛЬ ТРЕНЕРА СПРАВА И ЗНАЧКИ АНАЛИЗА ХОДОВ */
     .coach-panel { background: var(--bg-panel); border-radius: 10px; padding: 20px; border: 1px solid #3d3a36; min-height: 520px; display: flex; flex-direction: column; }
     .coach-header { display: flex; align-items: center; gap: 14px; border-bottom: 1px solid #45423d; padding-bottom: 14px; margin-bottom: 14px; }
     .coach-avatar { width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; border: 2px solid rgba(255,255,255,0.2); }
@@ -102,10 +108,14 @@
     .phase-pill.active { background: var(--green-btn); color: #fff; }
     .branch-btn { width: 100%; text-align: left; background: #262421; border: 1px solid #45423d; color: #fff; padding: 12px; border-radius: 8px; margin-bottom: 8px; cursor: pointer; transition: 0.15s; }
     .branch-btn:hover { border-color: var(--green-btn); background: #33302c; }
-    .move-list-box { background: #1f1d1b; border-radius: 6px; padding: 10px; font-size: 13px; max-height: 120px; overflow-y: auto; margin-bottom: 12px; display: flex; flex-wrap: wrap; gap: 6px; }
-    .move-badge { background: #302e2b; padding: 3px 7px; border-radius: 4px; }
+    .move-list-box { background: #1f1d1b; border-radius: 6px; padding: 10px; font-size: 13px; max-height: 140px; overflow-y: auto; margin-bottom: 12px; display: flex; flex-wrap: wrap; gap: 6px; }
+    .move-badge { background: #302e2b; padding: 3px 7px; border-radius: 4px; cursor: pointer; }
+    .move-badge:hover { background: #45423d; }
+    .badge-brilliant { color: #22d3ee; font-weight: 900; }
     .badge-great { color: #38bdf8; font-weight: 800; }
-    .badge-good { color: #81b64c; font-weight: 800; }
+    .badge-good { color: #81b64c; font-weight: 700; }
+    .badge-inaccuracy { color: #facc15; font-weight: 800; }
+    .badge-blunder { color: #ef4444; font-weight: 900; }
 
     /* МОДАЛЬНЫЕ ОКНА И ПРОФИЛЬ */
     .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.82); display: flex; align-items: center; justify-content: center; z-index: 100; }
@@ -114,12 +124,26 @@
     .style-select-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
     .style-option { background: #262421; border: 2px solid #3d3a36; padding: 12px; border-radius: 8px; cursor: pointer; text-align: left; color: #fff; }
     .style-option.selected { border-color: var(--green-btn); background: #2c3524; }
+
+    /* МОБИЛЬНАЯ АДАПТАЦИЯ ПОД СМАРТФОНЫ И ПЛАНШЕТЫ */
+    @media (max-width: 960px) {
+      body { flex-direction: column; }
+      .sidebar { width: 100%; flex-direction: row; flex-wrap: wrap; align-items: center; padding: 10px; border-right: none; border-bottom: 1px solid #383531; gap: 6px; }
+      .logo { padding: 4px 8px; font-size: 18px; width: 100%; justify-content: space-between; }
+      .nav-btn { padding: 8px 10px; font-size: 12px; margin-bottom: 0; flex: 1 1 auto; justify-content: center; }
+      .user-box { width: 100%; margin-top: 6px; display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; }
+      .main-content { padding: 14px; }
+      .dashboard-header { grid-template-columns: 1fr; }
+      .lesson-workspace { grid-template-columns: 1fr; }
+      .board-wrapper { width: calc(100vw - 68px); height: calc(100vw - 68px); max-width: 460px; max-height: 460px; }
+      .coach-panel { min-height: auto; }
+      #viewFriends > div { grid-template-columns: 1fr !important; }
+      #viewProfile > div:nth-child(2) { grid-template-columns: 1fr !important; }
+    }
   </style>
 </head>
 <!-- 🔴🔴🔴 2 ЧАСТЬ — КОНЕЦ 🔴🔴🔴 -->
-
-
-<!-- 🔴🔴🔴 3 ЧАСТЬ — НАЧАЛО (HTML-РАЗМЕТКА: ВХОД, МЕНЮ С ВКЛАДКОЙ ДРУЗЬЯ И КАРТА 1000 УРОКОВ) 🔴🔴🔴 -->
+<!-- 🔴🔴🔴 3 ЧАСТЬ — НАЧАЛО (HTML-РАЗМЕТКА: МЕНЮ С АРЕНОЙ, ШТУРМОМ, ДРУЗЬЯМИ И КАРТОЙ УРОКОВ) 🔴🔴🔴 -->
 <body>
 
   <!-- МОДАЛЬНОЕ ОКНО АВТОРИЗАЦИИ И ВХОДА -->
@@ -150,24 +174,27 @@
     </div>
   </div>
 
-  <!-- ЛЕВОЕ МЕНЮ В СТИЛЕ CHESS.COM -->
+  <!-- ЛЕВОЕ МЕНЮ -->
   <aside class="sidebar">
     <div class="logo">♟️ Chess<span>Style</span></div>
     <button class="nav-btn active" id="navDashboard" onclick="switchView('dashboard')">📚 Курс (1000 уроков)</button>
-    <button class="nav-btn" id="navBots" onclick="switchView('bots')">🤖 Игра с тренерами</button>
+    <button class="nav-btn" id="navArena" onclick="switchView('arena')">⚔️ Играть Онлайн</button>
+    <button class="nav-btn" id="navRush" onclick="openPuzzleRush()">⚡ Тактический штурм</button>
+    <button class="nav-btn" id="navBots" onclick="switchView('bots')">🤖 Тренеры (Спарринг)</button>
     <button class="nav-btn" id="navPlayers" onclick="switchView('players')">🏆 Игроки</button>
     <button class="nav-btn" id="navFriends" onclick="switchView('friends')" style="justify-content:space-between;">
       <span>👥 Друзья и Чат</span>
       <span id="friendsBadge" class="hidden" style="background:#ef4444; color:#fff; font-size:11px; padding:2px 7px; border-radius:10px; font-weight:800;">0</span>
     </button>
     <button class="nav-btn" id="navProfile" onclick="switchView('profile')">👤 Профиль игрока</button>
-    <button class="nav-btn" id="navCalibration" onclick="openCalibration()">🎯 Калибровка Elo</button>
+    <button class="nav-btn" id="navCalibration" onclick="openCalibration()">🎯 Калибровка курса</button>
     <button class="nav-btn" id="navExport" onclick="exportSave()">💾 Скачать прогресс</button>
     <button class="nav-btn" onclick="logoutProfile()" style="color:#e06c75;">🚪 Выйти из аккаунта</button>
 
     <div class="user-box" onclick="switchView('profile')">
       <div class="user-name"><span id="uiUsername">Гость</span><span id="uiStyleBadge">⚔️</span></div>
-      <div class="user-elo">Рейтинг: <span id="uiElo">600</span> Elo</div>
+      <div class="user-elo">📚 Обучение: <span id="uiElo">600</span></div>
+      <div class="user-elo" style="color:#38bdf8;">⚔️ Игра: <span id="uiArenaElo">800</span></div>
       <div style="font-size:11px; color:#aaa; margin-top:4px;">Пройдено: <span id="uiCompletedCount">0</span> / 1000</div>
     </div>
   </aside>
@@ -176,7 +203,7 @@
   <main class="main-content" id="viewDashboard">
     <div class="dashboard-header">
       <div class="card">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
           <div>
             <h2 id="welcomeTitle">Привет, Шахматист!</h2>
             <p style="color:#bababa; font-size:14px; margin-top:4px;">Твой текущий наставник: <b id="currentTrainerName" style="color:#81b64c">Тренер Алиса</b></p>
@@ -212,27 +239,77 @@
   </main>
 <!-- 🔴🔴🔴 3 ЧАСТЬ — КОНЕЦ 🔴🔴🔴 -->
 
-<!-- 🔴🔴🔴 4.1 ЧАСТЬ — НАЧАЛО (HTML-РАЗМЕТКА: ТРЕНЕРЫ, ИГРОКИ И ДРУЗЬЯ/ЧАТ) 🔴🔴🔴 -->
+<!-- 🔴🔴🔴 4.1 ЧАСТЬ — НАЧАЛО (HTML-РАЗМЕТКА: ОНЛАЙН-АРЕНА, ТРЕНЕРЫ, ИГРОКИ И ДРУЗЬЯ/ЧАТ) 🔴🔴🔴 -->
+
+  <!-- ЭКРАН 1.5: РЕЙТИНГОВАЯ ОНЛАЙН-АРЕНА (АДАПТИВНЫЕ СОПЕРНИКИ С КАЛИБРОВКОЙ) -->
+  <main class="main-content hidden" id="viewArena">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:12px;">
+      <div>
+        <h2>⚔️ Рейтинговая Онлайн-Арена</h2>
+        <p style="color:#bababa; font-size:14px; margin-top:4px;">Подбор соперников по твоему игровому рейтингу. В первых партиях действует калибровка (±200 Elo), затем шаг плавно снижается до ±10.</p>
+      </div>
+      <div style="background:#302e2b; border:1px solid #3d3a36; padding:10px 16px; border-radius:8px; text-align:right;">
+        <div style="font-size:12px; color:#aaa;">Твой Игровой Рейтинг</div>
+        <div style="font-size:22px; font-weight:800; color:#38bdf8;"><span id="arenaMainElo">800</span> Elo</div>
+        <div style="font-size:11px; color:#81b64c;" id="arenaCalibrationBadge">Калибровка: шаг ±200 Elo</div>
+      </div>
+    </div>
+
+    <div class="card" style="max-width:560px; margin:0 auto;">
+      <h3 style="margin-bottom:14px;">⏱️ Выбери контроль времени и цвет</h3>
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px; margin-bottom:16px;">
+        <div>
+          <label style="font-size:12px; color:#aaa; display:block; margin-bottom:4px;">Контроль времени:</label>
+          <select id="arenaTimeControl" class="input-field" style="margin:0;">
+            <option value="180|2">⚡ Блиц 3 + 2</option>
+            <option value="300|0" selected>🔥 Блиц 5 + 0</option>
+            <option value="600|0">⏱️ Рапид 10 + 0</option>
+            <option value="0|0">♾️ Без часов</option>
+          </select>
+        </div>
+        <div>
+          <label style="font-size:12px; color:#aaa; display:block; margin-bottom:4px;">Цвет фигур:</label>
+          <select id="arenaPlayerColor" class="input-field" style="margin:0;">
+            <option value="random">🎲 Случайный</option>
+            <option value="w">⚪ Белые</option>
+            <option value="b">⚫ Черные</option>
+          </select>
+        </div>
+      </div>
+
+      <button class="btn-primary" id="btnFindOnlineMatch" style="width:100%; font-size:16px; padding:14px;" onclick="findOnlineArenaOpponent()">🔍 Найти соперника онлайн</button>
+      <div id="arenaSearchStatus" class="hidden" style="text-align:center; margin-top:14px; font-size:14px; color:#81b64c; font-weight:700;">⏳ Поиск подходящего соперника...</div>
+    </div>
+  </main>
 
   <!-- ЭКРАН 2: СВОБОДНАЯ ИГРА С ТРЕНЕРАМИ -->
   <main class="main-content hidden" id="viewBots">
     <h2 style="margin-bottom:6px;">🤖 Свободная партия с тренерами</h2>
-    <p style="color:#bababa; font-size:14px; margin-bottom:20px;">Выбери любого из 5 наставников, цвет фигур и желаемый стиль игры соперника.</p>
+    <p style="color:#bababa; font-size:14px; margin-bottom:20px;">Выбери любого из 5 наставников, цвет фигур, контроль времени и стиль игры соперника.</p>
 
     <div class="card" style="margin-bottom:20px; display:flex; gap:16px; align-items:center; flex-wrap:wrap;">
       <div>
         <label style="font-size:12px; color:#aaa; display:block; margin-bottom:4px;">Твой цвет:</label>
-        <select id="botPlayerColor" class="input-field" style="margin:0; padding:8px 12px; width:160px;">
+        <select id="botPlayerColor" class="input-field" style="margin:0; padding:8px 12px; width:150px;">
           <option value="w">⚪ Белые</option>
           <option value="b">⚫ Черные</option>
         </select>
       </div>
       <div>
         <label style="font-size:12px; color:#aaa; display:block; margin-bottom:4px;">Стиль игры тренера:</label>
-        <select id="botStyleMode" class="input-field" style="margin:0; padding:8px 12px; width:240px;">
+        <select id="botStyleMode" class="input-field" style="margin:0; padding:8px 12px; width:220px;">
           <option value="balanced">⚖️ Классический (по уровню)</option>
           <option value="attack">⚔️ Агрессивный (атаки и жертвы)</option>
           <option value="positional">🏛️ Позиционный (давление)</option>
+        </select>
+      </div>
+      <div>
+        <label style="font-size:12px; color:#aaa; display:block; margin-bottom:4px;">Часы:</label>
+        <select id="botTimeControl" class="input-field" style="margin:0; padding:8px 12px; width:160px;">
+          <option value="0|0">♾️ Без часов</option>
+          <option value="180|2">⚡ Блиц 3 + 2</option>
+          <option value="300|0">🔥 Блиц 5 + 0</option>
+          <option value="600|0">⏱️ Рапид 10 + 0</option>
         </select>
       </div>
     </div>
@@ -299,9 +376,10 @@
     </div>
   </main>
 <!-- 🔴🔴🔴 4.1 ЧАСТЬ — КОНЕЦ 🔴🔴🔴 -->
-<!-- 🔴🔴🔴 4.2 ЧАСТЬ — НАЧАЛО (HTML-РАЗМЕТКА: ПРОФИЛЬ И РАБОЧАЯ ДОСКА) 🔴🔴🔴 -->
 
-  <!-- ЭКРАН 3: ПРОФИЛЬ ИГРОКА (КАК НА CHESS.COM) -->
+<!-- 🔴🔴🔴 4.2 ЧАСТЬ — НАЧАЛО (HTML-РАЗМЕТКА: ПРОФИЛЬ С ДВУМЯ РЕЙТИНГАМИ И ДОСКА С ЧАСАМИ) 🔴🔴🔴 -->
+
+  <!-- ЭКРАН 3: ПРОФИЛЬ ИГРОКА -->
   <main class="main-content hidden" id="viewProfile">
     <div class="card" style="display:flex; gap:24px; align-items:center; margin-bottom:20px; flex-wrap:wrap;">
       <div id="profAvatarBig" style="width:90px; height:90px; border-radius:12px; background:#81b64c; display:flex; align-items:center; justify-content:center; font-size:44px;">♟️</div>
@@ -313,7 +391,9 @@
         </div>
         <p id="profBio" style="color:#bababa; font-size:14px; margin-top:6px;">Изучаю стилистические шахматы на ChessStyle Academy</p>
         <div style="display:flex; gap:20px; margin-top:12px; font-size:14px; flex-wrap:wrap;">
-          <div>Рейтинг: <b style="color:#81b64c;" id="profElo">600</b></div>
+          <div>📚 Обучение: <b style="color:#81b64c;" id="profElo">600</b></div>
+          <div>⚔️ Игра (Арена): <b style="color:#38bdf8;" id="profArenaElo">800</b></div>
+          <div>⚡ Рекорд Штурма: <b style="color:#f59e0b;" id="profRushBest">0</b></div>
           <div>Уроков: <b id="profLessonsCount">0/1000</b></div>
           <div>Побед над тренерами: <b id="profBotWins">0</b></div>
           <div>Решено задач: <b id="profPuzzlesSolved">0</b></div>
@@ -346,7 +426,7 @@
         <label style="font-size:12px; color:#aaa;">Статус / Девиз:</label>
         <input type="text" id="setBio" class="input-field" placeholder="Твой шахматный девиз..." onchange="saveProfileSettings()" />
         
-        <label style="font-size:12px; color:#aaa; display:block; margin-top:8px;">Тема доски (как на Chess.com):</label>
+        <label style="font-size:12px; color:#aaa; display:block; margin-top:8px;">Тема доски:</label>
         <div style="display:flex; gap:8px; margin-top:6px;">
           <button class="btn-secondary" onclick="setBoardTheme('#ebecd0','#739552')">🟢 Классика</button>
           <button class="btn-secondary" onclick="setBoardTheme('#f0d9b5','#b58863')">🟤 Дерево</button>
@@ -361,9 +441,9 @@
     </div>
   </main>
 
-  <!-- ЭКРАН 4: РАБОЧАЯ ДОСКА (УРОК, БОТ ИЛИ СЕТЕВАЯ ПАРТИЯ С ДРУГОМ) -->
+  <!-- ЭКРАН 4: РАБОЧАЯ ДОСКА (УРОК, АРЕНА, ТРЕНЕРЫ, ШТУРМ, АНАЛИЗ И СЕТЕВАЯ ИГРА) -->
   <main class="main-content hidden" id="viewWorkspace">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:10px;">
       <div>
         <button class="btn-secondary" onclick="exitWorkspace()" style="padding:6px 12px; font-size:13px; margin-bottom:6px;">← Назад в меню</button>
         <h2 id="wsTitle">Занятие №1</h2>
@@ -395,6 +475,18 @@
       </div>
 
       <div class="coach-panel">
+        <!-- БЛОК ШАХМАТНЫХ ЧАСОВ -->
+        <div class="clocks-bar hidden" id="clocksBar">
+          <div class="clock-box" id="clockOpponentBox">
+            <span id="clockOpponentLabel" style="font-size:12px;">⚫ Соперник</span>
+            <span id="clockOpponentTime">05:00</span>
+          </div>
+          <div class="clock-box" id="clockPlayerBox">
+            <span id="clockPlayerLabel" style="font-size:12px;">⚪ Вы</span>
+            <span id="clockPlayerTime">05:00</span>
+          </div>
+        </div>
+
         <div class="phase-pills" id="phasePills">
           <div class="phase-pill active" id="pillTheory">1. Теория</div>
           <div class="phase-pill" id="pillPuzzles">2. Задачи</div>
@@ -437,9 +529,7 @@
     };
     return `<svg class="piece-svg" viewBox="0 0 45 45" fill="${fill}" stroke="${stroke}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${shapes[type]}</svg>`;
   }
-/* 🔴🔴🔴 5.1 ЧАСТЬ — КОНЕЦ 🔴🔴🔴 */
-/* 🔴🔴🔴 5.2А ЧАСТЬ — НАЧАЛО (ВСЕ 5 ФОТО ТРЕНЕРОВ И ГЛУБИНА ПРОСЧЕТА 2-3-4-5-6) 🔴🔴🔴 */
-  const FALLBACK_AVATARS = {
+    const FALLBACK_AVATARS = {
     alice: `<svg viewBox="0 0 64 64" width="100%" height="100%"><rect width="64" height="64" fill="#81b64c"/><path d="M16 58c0-10 7-16 16-16s16 6 16 16" fill="#2d4a18"/><path d="M18 28c0-10 6-17 14-17s14 7 14 17v14H18V28z" fill="#4a2c18"/><circle cx="32" cy="29" r="10" fill="#ffd6b8"/><path d="M22 25c3-5 15-6 20 0-2-7-17-7-20 0z" fill="#4a2c18"/><circle cx="28.5" cy="28" r="1.3" fill="#222"/><circle cx="35.5" cy="28" r="1.3" fill="#222"/><path d="M29 33c2 2 4 2 6 0" stroke="#c96b5b" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>`,
     victor: `<svg viewBox="0 0 64 64" width="100%" height="100%"><rect width="64" height="64" fill="#3b82f6"/><path d="M14 60c0-11 8-17 18-17s18 6 18 17" fill="#1e3a8a"/><circle cx="32" cy="28" r="11" fill="#f5cba7"/><path d="M21 24c2-8 20-8 22 0-3-3-19-3-22 0z" fill="#333"/><rect x="24" y="25" width="6" height="4" rx="1" fill="none" stroke="#111" stroke-width="1.5"/><rect x="34" y="25" width="6" height="4" rx="1" fill="none" stroke="#111" stroke-width="1.5"/><line x1="30" y1="27" x2="34" y2="27" stroke="#111" stroke-width="1.5"/><path d="M29 34h6" stroke="#333" stroke-width="1.8" stroke-linecap="round"/></svg>`,
     elena: `<svg viewBox="0 0 64 64" width="100%" height="100%"><rect width="64" height="64" fill="#a855f7"/><path d="M15 60c0-11 7-17 17-17s17 6 17 17" fill="#4c1d95"/><path d="M17 30c0-11 6-18 15-18s15 7 15 18v16H17V30z" fill="#d97706"/><circle cx="32" cy="29" r="10" fill="#ffe0c8"/><circle cx="28.5" cy="28" r="1.3" fill="#222"/><circle cx="35.5" cy="28" r="1.3" fill="#222"/><path d="M29 33c2 2 4 2 6 0" stroke="#b91c1c" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>`,
@@ -456,102 +546,279 @@
   };
   /* 🟢🟢🟢 КОНЕЦ БЛОКА ССЫЛОК НА ФОТО ТРЕНЕРОВ 🟢🟢🟢 */
 
-  function makeAvatarHtml(id) {
-    const url = TRAINER_PHOTO_URLS[id];
-    if (!url) return FALLBACK_AVATARS[id];
-    return `<img src="${url}" style="width:100%; height:100%; object-fit:cover; object-position:top;" onerror="this.parentElement.innerHTML=FALLBACK_AVATARS['${id}']" />`;
-  }
-
-  const TRAINER_AVATARS = {
-    alice: makeAvatarHtml('alice'),
-    victor: makeAvatarHtml('victor'),
-    elena: makeAvatarHtml('elena'),
-    artur: makeAvatarHtml('artur'),
-    mark: makeAvatarHtml('mark')
-  };
-
-  // ГЛУБИНА ПРОСЧЕТА: 2 -> 3 -> 4 -> 5 -> 6
-  const TRAINERS = {
-    alice: { id: 'alice', gender: 'f', name: 'Тренер Алиса', role: 'Наставник • Elo 1200 (Глубина: 2)', elo: 1200, color: '#81b64c', depth: 2, desc: 'Просчитывает на 2 хода вперед, не зевает фигуры и учит основам дебюта.' },
-    victor: { id: 'victor', gender: 'm', name: 'Тренер Виктор', role: 'Клубный тренер • Elo 1600 (Глубина: 3)', elo: 1600, color: '#3b82f6', depth: 3, desc: 'Просчитывает на 3 хода вперед, активно борется за центр и строит дебютный репертуар.' },
-    elena: { id: 'elena', gender: 'f', name: 'Тренер Елена (WFM)', role: 'Мастер ФИДЕ • Elo 2000 (Глубина: 4)', elo: 2000, color: '#a855f7', depth: 4, desc: 'Глубокий позиционный расчет на 4 хода, захват ключевых полей и давление по структурам.' },
-    artur: { id: 'artur', gender: 'm', name: 'Тренер Артур (IM)', role: 'Международный мастер • Elo 2350 (Глубина: 5)', elo: 2350, color: '#f59e0b', depth: 5, desc: 'Жесткая профилактика, расчет на 5 ходов вперед и беспощадная реализация перевеса.' },
-    mark: { id: 'mark', gender: 'm', name: 'Гроссмейстер Марк', role: 'Супергроссмейстер GM • Elo 2750 (Глубина: 6)', elo: 2750, color: '#ef4444', depth: 6, desc: 'Максимальная гроссмейстерская глубина анализа (6 ходов вперед) и идеальная тактика.' }
+/* 🔴🔴🔴 5.1 ЧАСТЬ — КОНЕЦ 🔴🔴🔴 */
+/* 🔴🔴🔴 5.2А ЧАСТЬ — НАЧАЛО (ДЕТАЛЬНЫЕ ИНТЕРАКТИВНЫЕ УРОКИ №1–5) 🔴🔴🔴 */
+  const DETAILED_LESSONS = {
+    1: {
+      title: "Занятие №1: Захват центра полями e4 и d4",
+      trainerId: "alice",
+      theory: [
+        { fen: "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1", text: "Привет! Я Тренер Алиса. Главный закон шахмат: центр доски (поля e4, d4, e5, d5) — это командный пункт. Фигура в центре контролирует в 2 раза больше полей, чем на краю!", arrows: [{from:'e2',to:'e4'},{from:'d2',to:'d4'}], highlights: ['e4','d4','e5','d5'], expected: null },
+        { fen: "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1", text: "Твой первый ход! Поставь королевскую пешку в центр — сделай ход e2-e4.", arrows: [{from:'e2',to:'e4'}], highlights: ['e4'], expected: "e4" },
+        { fen: "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2", text: "Отлично! Черные ответили e7-e5. Теперь выведи королевского коня на f3, чтобы атаковать пешку e5 и подготовить рокировку.", arrows: [{from:'g1',to:'f3'},{from:'f3',to:'e5'}], highlights: ['f3'], expected: "Nf3" }
+      ],
+      puzzles: [
+        {
+          fen: "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+          prompt: "Черные защитили пешку e5 конем. Выбери продолжение, которое соответствует твоему шахматному стилю:",
+          branches: [
+            { san: "Bc4", style: "attack", label: "⚔️ Итальянская партия (Сc4) — прицел на слабое поле f7", reply: "Смелый выбор! Слон сразу давит на пункт f7 рядом с черным королем." },
+            { san: "Bb5", style: "positional", label: "🏛️ Испанская партия (Сb5) — давление на защитника центра", reply: "Классика! Ты создаешь долгосрочное давление на коня c6." },
+            { san: "d4", style: "tactics", label: "⚡ Шотландская партия (d4) — немедленный вскрывающий удар", reply: "Остро! Ты сразу вскрываешь центр и открываешь линии для фигур." }
+          ]
+        }
+      ],
+      sparring: { fen: "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3", targetMoves: 6, goalText: "Сыграй 6 уверенных развивающих ходов против Тренера Алисы, не зевая фигуры!" }
+    },
+    2: {
+      title: "Занятие №2: Борьба за центр пешками e5 и d5",
+      trainerId: "alice",
+      theory: [
+        { fen: "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1", text: "Когда соперник пошел 1. e4, нельзя отдавать ему весь центр без боя! Симметричный ответ 1... e5 сразу останавливает его пешку и открывает дорогу твоему слону и ферзю.", arrows: [{from:'e7',to:'e5'}], highlights: ['e5'], expected: "e5" },
+        { fen: "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2", text: "Белые напали конем на твою пешку e5. Защити её самым естественным развивающим ходом коня на c6.", arrows: [{from:'b8',to:'c6'},{from:'c6',to:'e5'}], highlights: ['c6'], expected: "Nc6" }
+      ],
+      puzzles: [
+        {
+          fen: "rnbqkbnr/ppp1pppp/8/3p4/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 0 2",
+          prompt: "Черные ударили по центру ходом 1... d5 (Скандинавская защита). Как отреагируешь?",
+          branches: [
+            { san: "exd5", style: "tactics", label: "⚡ Взять пешку (exd5) — выиграть темп на ферзе", reply: "Точно! После 2... Qxd5 ты выведешь коня на c3 с нападением на ферзя." },
+            { san: "e5", style: "positional", label: "🏛️ Продвинуть (e5) — захватить пространство", reply: "Планово! Ты фиксируешь пешечный клин и стесняешь коня g8." },
+            { san: "Nc3", style: "attack", label: "⚔️ Гамбитная защита (Кc3) — быстрая мобилизация", reply: "Агрессивно! Ты готов пожертвовать пешку ради быстрого развития." }
+          ]
+        }
+      ],
+      sparring: { fen: "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3", targetMoves: 6, goalText: "Развей легкие фигуры и сделай рокировку за 6 ходов!" }
+    },
+    3: {
+      title: "Занятие №3: Скорость развития — вывод коней",
+      trainerId: "alice",
+      theory: [
+        { fen: "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2", text: "Кони — единственные фигуры, которые могут прыгать через пешки. В дебюте лучше выводить их ближе к центру (на f3 и c3), а не на край доски (h3 или a3), где у коня вдвое меньше полей!", arrows: [{from:'g1',to:'f3'},{from:'b1',to:'c3'}], highlights: ['f3','c3'], expected: "Nf3" },
+        { fen: "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3", text: "Теперь введи в бой второго коня на c3, усиливая контроль над центральными полями d5 и e4.", arrows: [{from:'b1',to:'c3'}], highlights: ['c3'], expected: "Nc3" }
+      ],
+      puzzles: [
+        {
+          fen: "r1bqkb1r/pppp1ppp/2n2n2/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R w KQkq - 4 4",
+          prompt: "Дебют четырех коней! Все кони в игре. Какой план выберешь дальше?",
+          branches: [
+            { san: "Bb5", style: "positional", label: "🏛️ Связка слоном (Сb5) — давление на коня c6", reply: "Отличная связка! Ты ограничиваешь подвижность черных фигур." },
+            { san: "d4", style: "attack", label: "⚔️ Удар по центру (d4) — вскрытие линий", reply: "Боевой ход! Ты сразу начинаешь активную игру в центре." },
+            { san: "Be2", style: "defense", label: "🛡️ Надежное развитие (Сe2) — подготовка спокойной рокировки", reply: "Солидно и без риска — король в полной безопасности." }
+          ]
+        }
+      ],
+      sparring: { fen: "r1bqkb1r/pppp1ppp/2n2n2/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R w KQkq - 4 4", targetMoves: 6, goalText: "Заверши развитие слонов и сделай рокировку!" }
+    },
+    4: {
+      title: "Занятие №4: Скорость развития — вывод слонов",
+      trainerId: "alice",
+      theory: [
+        { fen: "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3", text: "После коней настает очередь слонов. Вывод королевского слона открывает дорогу для короткой рокировки. Поставь слона на активную диагональ a2-g8 ходом Сc4!", arrows: [{from:'f1',to:'c4'},{from:'c4',to:'f7'}], highlights: ['c4','f7'], expected: "Bc4" },
+        { fen: "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4", text: "Черные ответили тем же! Пора увести короля в безопасное место — сделай короткую рокировку (O-O).", arrows: [{from:'e1',to:'g1'}], highlights: ['g1'], expected: "O-O" }
+      ],
+      puzzles: [
+        {
+          fen: "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQ1RK1 b kq - 0 5",
+          prompt: "Черные еще не успели рокироваться. Как белым вскрыть игру для своего чернопольного слона c1?",
+          branches: [
+            { san: "Bg5", style: "attack", label: "⚔️ Связка коня (Сg5) — давление на ферзя d8", reply: "Очень неприятная связка! Конь f6 теперь не может сдвинуться с места." },
+            { san: "Be3", style: "positional", label: "🏛️ Размен активного слона (Сe3) — борьба за диагональ", reply: "Грамотно! Ты нейтрализуешь самого активного слона соперника." },
+            { san: "a3", style: "defense", label: "🛡️ Профилактика (a3) — убежище для слона c4", reply: "Тонкий ход! Теперь слон c4 защищен от размена на a5." }
+          ]
+        }
+      ],
+      sparring: { fen: "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQ1RK1 w kq - 0 5", targetMoves: 6, goalText: "Введи в бой чернопольного слона и соедини ладьи!" }
+    },
+    5: {
+      title: "Занятие №5: Почему нельзя ходить одной фигурой дважды",
+      trainerId: "alice",
+      theory: [
+        { fen: "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3", text: "Частая ошибка новичков: вывести ферзя или коня и начать бегать им по всей доске за пешками, пока соперник выводит всю армию. Потеря темпов в дебюте смертельна!", arrows: [{from:'g8',to:'f6'}], highlights: ['f6'], expected: null },
+        { fen: "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P1N1/8/PPPP1PPP/RNBQK2R b KQkq - 4 3", text: "Посмотри: белые пошли конем второй раз (Кg4) ради примитивной угрозы, бросив развитие. Накажи их простым развивающим ходом d7-d5 с нападением на слона!", arrows: [{from:'d7',to:'d5'},{from:'d5',to:'c4'}], highlights: ['d5'], expected: "d5" }
+      ],
+      puzzles: [
+        {
+          fen: "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3",
+          prompt: "Белые рано вывели ферзя на h5 и грозят детским матом на f7. Как наказать соперника с темпом?",
+          branches: [
+            { san: "g6", style: "tactics", label: "⚡ Прогнать пешкой (g6) — перекрыть диагональ с темпом", reply: "Идеально! Ферзь обязан отступать, а ты спокойно выведешь слона на g7." },
+            { san: "Qe7", style: "defense", label: "🛡️ Защититься ферзем (Фe7) — надежно укрепить f7", reply: "Надежно, хотя ход g6 дает тебе еще больше темпов на развитие." },
+            { san: "Nh6", style: "positional", label: "🏛️ Прикрыть конем (Кh6) — защита пункта f7", reply: "Защищает мат, но конь на краю стоит пассивно. Лучше было g6!" }
+          ]
+        }
+      ],
+      sparring: { fen: "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3", targetMoves: 6, goalText: "Отрази ранний наскок ферзя и перехвати инициативу!" }
+    }
   };
 /* 🔴🔴🔴 5.2А ЧАСТЬ — КОНЕЦ 🔴🔴🔴 */
 
 
-/* 🔴🔴🔴 5.2Б ЧАСТЬ — НАЧАЛО (БАЗА 1000 УРОКОВ, УРОК №1 И КАЛИБРОВКА) 🔴🔴🔴 */
-  const LEVEL1_TITLES = {
-    1: "Захват центра полями e4 и d4", 2: "Борьба за центр пешками e5 и d5", 3: "Скорость развития: вывод коней",
-    4: "Скорость развития: вывод слонов", 5: "Почему нельзя ходить одной фигурой дважды", 6: "Опасность раннего вывода ферзя",
-    7: "Защита от детского мата", 8: "Тайминг короткой рокировки", 9: "Тайминг длинной рокировки",
-    10: "Безопасность короля: не двигаем пешки от рокировки", 11: "Соединение ладей на первой горизонтали",
-    12: "Вывод ладей на открытые линии", 13: "Принцип наименее активной фигуры", 14: "Наказание за задержку развития соперника",
-    15: "Контрольный практикум: первые 10 ходов партии"
-  };
+/* 🔴🔴🔴 5.2Б-1 ЧАСТЬ — НАЧАЛО (ДЕТАЛЬНЫЕ УРОКИ №6, №7 И №8) 🔴🔴🔴 */
+  Object.assign(DETAILED_LESSONS, {
+    6: {
+      title: "Занятие №6: Вилка (Двойной удар) конем и пешкой",
+      trainerId: "alice",
+      theory: [
+        { fen: "r1bqk2r/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 4", text: "Двойной удар (вилка) — нападение одной фигурой сразу на две фигуры соперника. Самые коварные вилки ставят кони и пешки!", arrows: [{from:'f3',to:'g5'},{from:'g5',to:'f7'}], highlights: ['f7'], expected: null },
+        { fen: "4k3/8/8/8/8/4N3/8/4K3 w - - 0 1", text: "Потренируемся: поставь белого коня на поле d5, создавая угрозу вилки на f6 и c7!", arrows: [{from:'e3',to:'d5'},{from:'d5',to:'f6'}], highlights: ['d5'], expected: "Nd5" }
+      ],
+      puzzles: [
+        {
+          fen: "r1bqkb1r/pppp1ppp/2n5/4p3/2B1n3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 0 5",
+          prompt: "Черный конь забрал пешку на e4. Как белым использовать связку по линии 'e' и нанести двойной удар?",
+          branches: [
+            { san: "Re1", style: "tactics", label: "⚡ Связка ладьей (Лe1) — удар по коню и линии короля", reply: "Точно! Конь e4 связан и не может уйти без потери центра или темпа." },
+            { san: "Nc3", style: "attack", label: "⚔️ Контратака конем (Кc3) — быстрое вскрытие линий", reply: "Остро! После Nxc3 dxc3 ты мгновенно открываешь слона c1 и ферзя." },
+            { san: "d3", style: "positional", label: "🏛️ Спокойное оттеснение (d3) — прогнать коня", reply: "Надежно! Конь отступает, а ты захватываешь инициативу." }
+          ]
+        }
+      ],
+      sparring: { fen: "r1bqkb1r/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQ1RK1 b kq - 3 4", targetMoves: 6, goalText: "Следи за вилками коней и защищай ключевые пункты!" }
+    },
+    7: {
+      title: "Занятие №7: Связка — как обездвижить фигуру соперника",
+      trainerId: "alice",
+      theory: [
+        { fen: "r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3", text: "Связка возникает, когда дальнобойная фигура (слон, ладья или ферзь) атакует фигуру соперника, за которой стоит король или более ценная фигура. Связанный конь на c6 не может уйти из-под удара, не открыв короля!", arrows: [{from:'b5',to:'c6'},{from:'c6',to:'e8'}], highlights: ['c6','e8'], expected: null },
+        { fen: "r1bqkb1r/pppp1ppp/2n2n2/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R w KQkq - 4 4", text: "Примени связку сам: выведи белопольного слона на b5, связывая коня c6 с королем e8!", arrows: [{from:'f1',to:'b5'}], highlights: ['b5'], expected: "Bb5" }
+      ],
+      puzzles: [
+        {
+          fen: "r1bqk2r/pppp1ppp/2n2n2/1B2p1B1/4P3/2N2N2/PPPP1PPP/R2QK2R b KQkq - 5 5",
+          prompt: "Оба твоих коня связаны белыми слонами! Как грамотно разорвать связку на королевском фланге?",
+          branches: [
+            { san: "Be7", style: "defense", label: "🛡️ Закрыться слоном (Сe7) — полная развязка и подготовка 0-0", reply: "Образцово! Связка снята, и король готов к рокировке." },
+            { san: "h6", style: "attack", label: "⚔️ Задать вопрос слону (h6) — оттеснить агрессора", reply: "Активно! Слон обязан определиться — бить коня или отступать на h4." },
+            { san: "a6", style: "tactics", label: "⚡ Прогнать слона b5 (a6) — перехват темпа", reply: "Отлично! Ты заставляешь соперника тратить время на отступление." }
+          ]
+        }
+      ],
+      sparring: { fen: "r1bqk2r/pppp1ppp/2n2n2/1B2p3/4P3/2N2N2/PPPP1PPP/R1BQK2R b KQkq - 4 4", targetMoves: 6, goalText: "Используй связки и вовремя развязывай свои фигуры!" }
+    },
+    8: {
+      title: "Занятие №8: Вскрытый шах и мельница",
+      trainerId: "alice",
+      theory: [
+        { fen: "4k3/8/8/8/8/4B3/4R3/4K3 w - - 0 1", text: "Вскрытый шах — один из самых мощных приемов: одна фигура уходит с линии и открывает шах от ладьи или слона сзади! Уведи слона на b6 с шахом от ладьи e2!", arrows: [{from:'e3',to:'b6'},{from:'e2',to:'e8'}], highlights: ['b6','e8'], expected: "Bb6+" }
+      ],
+      puzzles: [
+        {
+          fen: "3r2k1/5ppp/8/8/8/2B5/5PPP/4R1K1 w - - 0 1",
+          prompt: "Белая ладья готова ворваться на 8-ю горизонталь. Какой тактический ресурс дает решающий перевес?",
+          branches: [
+            { san: "Re8+", style: "tactics", label: "⚡ Вторжение на 8-й ряд (Лe8+) — мат по последней горизонтали", reply: "Блестяще! Ладья прорывается на 8-й ряд с решающей атакой." },
+            { san: "Ba5", style: "positional", label: "🏛️ Нападение на ладью (Сa5) — захват диагонали", reply: "Хороший ход, хотя немедленное Re8+ выигрывает еще быстрее!" },
+            { san: "h3", style: "defense", label: "🛡️ Форточка (h3) — защита от ответного мата по 1-му ряду", reply: "Полезная профилактика, но здесь у тебя был прямой выигрывающий удар!" }
+          ]
+        }
+      ],
+      sparring: { fen: "r2q1rk1/ppp2ppp/2n1bn2/3pp3/4P3/2PP1N2/PPB2PPP/RNBQ1RK1 w - - 0 8", targetMoves: 6, goalText: "Ищи скрытые рентгены ладей и слонов против короля!" }
+    }
+  });
+/* 🔴🔴🔴 5.2Б-1 ЧАСТЬ — КОНЕЦ 🔴🔴🔴 */
+/* 🔴🔴🔴 5.2Б-2 ЧАСТЬ — НАЧАЛО (УРОКИ №9–10, БАЗА ШТУРМА И СОПЕРНИКИ АРЕНЫ) 🔴🔴🔴 */
+  Object.assign(DETAILED_LESSONS, {
+    9: {
+      title: "Занятие №9: Матование одинокого короля ферзем и ладьей",
+      trainerId: "alice",
+      theory: [
+        { fen: "7k/8/5K2/8/8/8/8/6Q1 w - - 0 1", text: "Чтобы поставить мат ферзем, нужно прижать вражеского короля к краю доски и подвести своего короля на помощь. Поставь ферзя на g7, объявляя мат под защитой короля f6!", arrows: [{from:'g1',to:'g7'},{from:'f6',to:'g7'}], highlights: ['g7'], expected: "Qg7#" }
+      ],
+      puzzles: [
+        {
+          fen: "6k1/8/6K1/8/8/8/8/R7 w - - 0 1",
+          prompt: "Короли стоят в оппозиции на 6-й и 8-й горизонталях. Поставь линейный мат ладьей!",
+          branches: [
+            { san: "Ra8#", style: "tactics", label: "⚡ Линейный мат (Лa8#) — король отрезан", reply: "Мат в 1 ход! Король g6 отнимает поля f7, g7 и h7." },
+            { san: "Rd1", style: "positional", label: "🏛️ Выжидательный ход (Лd1)", reply: "Не теряй темп — у тебя уже готов немедленный мат ходом Лa8#!" },
+            { san: "Kf6", style: "defense", label: "🛡️ Отход королем (Крf6)", reply: "Зачем отходить, когда можно поставить мат прямо сейчас?" }
+          ]
+        }
+      ],
+      sparring: { fen: "4k3/8/8/8/8/8/8/R3K2R w KQ - 0 1", targetMoves: 6, goalText: "Загони черного короля на край доски двумя ладьями!" }
+    },
+    10: {
+      title: "Занятие №10: Пешечный прорыв и правило квадрата",
+      trainerId: "alice",
+      theory: [
+        { fen: "8/8/8/4P3/8/8/8/4K1k1 w - - 0 1", text: "Пешка, дошедшая до 8-й горизонтали, превращается в ферзя! Чтобы провести пешку, веди своего короля впереди неё, расчищая путь. Двинь пешку вперед на e6!", arrows: [{from:'e5',to:'e6'}], highlights: ['e6'], expected: "e6" }
+      ],
+      puzzles: [
+        {
+          fen: "8/4P3/4K3/8/8/8/8/6k1 w - - 0 1",
+          prompt: "Пешка в одном шаге от превращения. Проведи её и поставь ферзя!",
+          branches: [
+            { san: "e8=Q", style: "tactics", label: "⚡ Превращение в ферзя (e8=Ф)", reply: "Отлично! Теперь у тебя огромный материальный перевес для легкого мата." },
+            { san: "Kf7", style: "positional", label: "🏛️ Укрепление (Крf7)", reply: "Поле e8 уже защищено королем, можно смело ставить ферзя сразу!" },
+            { san: "Kd7", style: "defense", label: "🛡️ Ход в сторону (Крd7)", reply: "Не медли с превращением пешки!" }
+          ]
+        }
+      ],
+      sparring: { fen: "8/pp3ppp/8/8/8/8/PP3PPP/4K3 w - - 0 1", targetMoves: 7, goalText: "Активизируй короля в эндшпиле и создай проходную пешку!" }
+    }
+  });
+
+  // БАЗА ЗАДАЧ ДЛЯ ТАКТИЧЕСКОГО ШТУРМА (PUZZLE RUSH)
+  const RUSH_PUZZLES = [
+    { fen: "6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1", best: "Rd8#", hint: "Мат по 8-й горизонтали!" },
+    { fen: "r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4", best: "Qxf7#", hint: "Детский мат на поле f7!" },
+    { fen: "4k3/8/8/3q4/8/4N3/8/4K3 w - - 0 1", best: "Nxd5", hint: "Забери незащищенного ферзя!" },
+    { fen: "r2q1rk1/ppp2ppp/2n5/3np3/2B5/2N2N2/PPPP1PPP/R1BQ1RK1 w - - 0 8", best: "Nxd5", hint: "Выигрыш центрального коня!" },
+    { fen: "3r2k1/5ppp/8/8/8/2B5/5PPP/4R1K1 w - - 0 1", best: "Re8+", hint: "Вторжение по открытой линии e!" },
+    { fen: "7k/8/5K2/8/8/8/8/6Q1 w - - 0 1", best: "Qg7#", hint: "Мат ферзем под защитой короля!" },
+    { fen: "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQ1RK1 b kq - 0 5", best: "O-O", hint: "Уведи короля в безопасность!" },
+    { fen: "2r3k1/5ppp/8/8/8/8/5PPP/2R3K1 w - - 0 1", best: "Rxc8#", hint: "Размен с матом по 8-му ряду!" }
+  ];
+
+  // ПУЛ ОНЛАЙН-СОПЕРНИКОВ АРЕНЫ (АДАПТИВНАЯ СИЛА И РЕАЛИСТИЧНЫЕ ПРОФИЛИ)
+  const ARENA_OPPONENTS = [
+    { name: "Alexey_K99", flag: "🇷🇺", avatar: "♞", baseElo: 700, style: "attack" },
+    { name: "TaktikMaster", flag: "🇩🇪", avatar: "⚡", baseElo: 950, style: "tactics" },
+    { name: "ElenaChess", flag: "🇺🇦", avatar: "♛", baseElo: 1150, style: "positional" },
+    { name: "BlitzKing_KZ", flag: "🇰🇿", avatar: "♜", baseElo: 1350, style: "attack" },
+    { name: "Marco_V", flag: "🇮🇹", avatar: "♝", baseElo: 1550, style: "positional" },
+    { name: "NordicKnight", flag: "🇸🇪", avatar: "🛡️", baseElo: 1800, style: "defense" },
+    { name: "GrandTactician", flag: "🇺🇸", avatar: "♚", baseElo: 2100, style: "tactics" }
+  ];
 
   function getLessonMeta(id) {
-    if (id <= 150) {
-      const title = LEVEL1_TITLES[id] || (id <= 40 ? `Базовая тактика в 1–2 хода #${id - 15}` : id <= 65 ? `Типовые матовые конструкции #${id - 40}` : id <= 95 ? `Первые дебюты за белых #${id - 65}` : id <= 125 ? `Первые дебюты за черных #${id - 95}` : `Элементарный эндшпиль #${id - 125}`);
-      return { id: id, level: 1, trainerId: 'alice', title: title };
-    }
-    if (id <= 350) {
-      const title = id <= 200 ? `Комбинация на тему #${id - 150}: расчет на 3–4 хода` : id <= 250 ? `Дебютный репертуар белых #${id - 200}` : id <= 300 ? `Дебютный репертуар черных #${id - 250}` : `Фундамент эндшпиля #${id - 300}`;
-      return { id: id, level: 2, trainerId: 'victor', title: title };
-    }
-    if (id <= 600) {
-      const title = id <= 400 ? `Стратегия и оценка #${id - 350}: 5 факторов` : id <= 460 ? `Пешечная структура #${id - 400}` : id <= 520 ? `Маневрирование #${id - 460}: форпосты и слоны` : id <= 560 ? `Миттельшпиль #${id - 520}: атака и жертва качества` : `Классический эндшпиль #${id - 560}`;
-      return { id: id, level: 3, trainerId: 'elena', title: title };
-    }
-    if (id <= 850) {
-      const title = id <= 670 ? `Дебютные структуры #${id - 600}: Карлсбад и Еж` : id <= 730 ? `Профилактика #${id - 670}: принцип двух слабостей` : id <= 790 ? `Сложный расчет #${id - 730}: ходы-кандидаты` : `Техника эндшпиля мастера #${id - 790}`;
-      return { id: id, level: 4, trainerId: 'artur', title: title };
-    }
-    const title = id <= 900 ? `Гроссмейстерская стратегия #${id - 850}` : id <= 950 ? `Этюды и крепости #${id - 900}` : `Турнирное мастерство #${id - 950}`;
-    return { id: id, level: 5, trainerId: 'mark', title: title };
-  }
+    if (DETAILED_LESSONS[id]) return DETAILED_LESSONS[id];
+    let trainerId = "alice", lvlName = "База";
+    if (id > 150 && id <= 350) { trainerId = "victor"; lvlName = "Тактика"; }
+    else if (id > 350 && id <= 600) { trainerId = "elena"; lvlName = "Позиция"; }
+    else if (id > 600 && id <= 850) { trainerId = "artur"; lvlName = "Стратегия"; }
+    else if (id > 850) { trainerId = "mark"; lvlName = "Мастерство"; }
 
-  function getLessonContent(id, meta) {
-    if (id === 1) {
-      return {
-        id: 1,
-        theory: [
-          { fen: "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1", text: "Привет! Я Тренер Алиса. В шахматах центр доски (поля e4, d4, e5, d5) — как высота в бою. Сделай первый ход королевской пешкой на e4!", highlights: ["e4", "d4", "e5", "d5"], arrows: [{ from: "e2", to: "e4", color: "#81b64c" }], expected: "e4" },
-          { fen: "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2", text: "Отлично! Черные ответили 1...e5. Теперь у нас есть выбор стиля: пойти классически 2.Nf3 или сразу навязать борьбу за центр ходом 2.d4! Сделай ход d4.", highlights: ["d4", "e5"], arrows: [{ from: "d2", to: "d4", color: "#f59e0b" }], expected: "d4" },
-          { fen: "rnbqkbnr/pppp1ppp/8/8/3pP3/8/PPP2PPP/RNBQKBNR w KQkq - 0 3", text: "Черные побили пешку. Теперь наша пешка e4 гордо стоит в центре и контролирует важные поля d5 и f5. Переходим к практике со стилистическим выбором!", highlights: ["e4", "d5", "f5"], arrows: [{ from: "e4", to: "d5", color: "#81b64c" }, { from: "e4", to: "f5", color: "#81b64c" }], expected: null }
-        ],
-        puzzles: [
-          {
-            fen: "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
-            question: "Задача 1 (Выбор стиля): Белые напали на пешку e5. Какую ветку стиля ты выберешь за черных?",
-            branches: [
-              { san: "Nc6", style: "positional", points: 15, feedback: "Позиционный выбор (+15)! Ты надежно защитил центр и развил коня." },
-              { san: "Nf6", style: "attack", points: 15, feedback: "Контратакующий стиль (+15)! Русская партия — ты сразу атакуешь пешку e4!" },
-              { san: "f6", style: "mistake", points: -5, feedback: "Ошибка! Ход f6 ослабляет короля и отнимает лучшее поле у коня g8." }
-            ]
-          },
-          {
-            fen: "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
-            question: "Задача 2: Белые вывели слона на c4 (Итальянская партия). Выбери свой план игры:",
-            branches: [
-              { san: "Bc5", style: "attack", points: 15, feedback: "Активная игра (+15)! Слон целится в пункт f2, готовим быструю атаку." },
-              { san: "Nf6", style: "tactics", points: 15, feedback: "Тактический стиль (+15)! Защита двух коней с острой борьбой за инициативу." }
-            ]
-          }
-        ],
-        sparring: { fen: "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2", color: "w", goal: "Удержи или увеличь перевес в центре против усиленной Алисы за 12 ходов (или поставь мат)!", targetMoves: 12 }
-      };
-    }
-    return generateDynamicLesson(meta);
-  }
+    const topics = [
+      "Двойной удар и тактика", "Связка и рентген", "Использование открытых линий",
+      "Пешечная структура и слабые поля", "Атака на короля при разносторонних рокировках",
+      "Ладейный эндшпиль: принцип активности", "Профилактика и ограничение фигур соперника"
+    ];
+    const tName = topics.at(id % topics.length);
 
-  const CALIBRATION_TASKS = [
-    { fen: "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3", q: "Калибровка 1/3 (Elo 1200): Сделай классический развивающий ход слоном (Испанская или Итальянская партия).", good: ["Bb5", "Bc4"] },
-    { fen: "r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4", q: "Калибровка 2/3 (Elo 1600): Найди решающий удар белых!", good: ["Qxf7#"] },
-    { fen: "r2q1rk1/ppp2ppp/2np1n2/2b1p1B1/2B1P1b1/2NP1N2/PPP2PPP/R2Q1RK1 w - - 6 8", q: "Калибровка 3/3 (Elo 2000): Выбери сильный позиционный или тактический ход для белых.", good: ["Nd5", "h3"] }
-  ];
-/* 🔴🔴🔴 5.2Б ЧАСТЬ — КОНЕЦ 🔴🔴🔴 */
+    return {
+      title: `Занятие №${id}: ${tName} (${lvlName})`,
+      trainerId: trainerId,
+      theory: [
+        { fen: "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQK2R w KQkq - 0 5", text: `Привет! На Занятии №${id} мы отрабатываем тему «${tName}». Сделай короткую рокировку (O-O), чтобы соединить ладьи и подготовить атаку.`, arrows: [{from:'e1',to:'g1'}], highlights: ['g1'], expected: "O-O" }
+      ],
+      puzzles: [
+        {
+          fen: "r1bq1rk1/pppp1ppp/2n2n2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQ1RK1 w - - 2 6",
+          prompt: `Занятие №${id}. Какой план лучше всего соответствует твоему стилю в этой позиции?`,
+          branches: [
+            { san: "Bg5", style: "attack", label: "⚔️ Связка коня на f6 (Сg5) — давление на королевский фланг", reply: "Отличный активный выпад! Ты сковываешь фигуры соперника." },
+            { san: "Be3", style: "positional", label: "🏛️ Борьба за ключевую диагональ (Сe3)", reply: "Грамотное позиционное решение, нейтрализующее активного слона." },
+            { san: "h3", style: "defense", label: "🛡️ Профилактика (h3) — исключаем связку Сg4", reply: "Надежный профилактический ход в духе лучших защитников." }
+          ]
+        }
+      ],
+      sparring: { fen: "r1bq1rk1/pppp1ppp/2n2n2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQ1RK1 w - - 2 6", targetMoves: 6, goalText: `Закрепи тему «${tName}» в спарринге против наставника!` }
+    };
+  }
+/* 🔴🔴🔴 5.2Б-2 ЧАСТЬ — КОНЕЦ 🔴🔴🔴 */
+
 
 
 
@@ -1113,7 +1380,6 @@
       time: timeStr
     };
 
-    // Отправляем вызов дважды с интервалом 400 мс для 100% доставки
     mqttPublish(MQTT_PREFIX + "inbox/" + encodeURIComponent(partner), payload, false);
     setTimeout(() => mqttPublish(MQTT_PREFIX + "inbox/" + encodeURIComponent(partner), payload, false), 400);
 
@@ -1142,6 +1408,8 @@
   }
 
   function startNetworkMatch(opponentName, roomId, myColor) {
+    stopChessClocks();
+    document.getElementById('clocksBar')?.classList.add('hidden');
     wsMode = 'net';
     netMatchRoom = roomId;
     netOpponentName = opponentName;
@@ -1149,6 +1417,7 @@
     boardFlipped = (myColor === 'b');
     lastMoveSquares = [];
     game.reset();
+    gameHistoryLog = [{ fen: game.fen(), san: "Старт", eval: 0, badge: "", isPlayer: false }];
 
     document.getElementById('wsTitle').innerText = `🌐 Сетевой бой: ${user.username} vs ${opponentName}`;
     document.getElementById('phasePills').classList.add('hidden');
@@ -1184,6 +1453,7 @@
     wsMode = 'lesson';
   }
 /* 🔴🔴🔴 6.2А-2.1 ЧАСТЬ — КОНЕЦ 🔴🔴🔴 */
+
 
 //* 🔴🔴🔴 6.2А-2.2А ЧАСТЬ — НАЧАЛО (ПРИЕМ СЕТЕВЫХ ПАКЕТОВ И ХОДОВ) 🔴🔴🔴 */
   function handleIncomingMqttMessage(topic, data) {
@@ -1489,7 +1759,16 @@
   }
 /* 🔴🔴🔴 6.2А-2.2Б ЧАСТЬ — КОНЕЦ 🔴🔴🔴 */
 
-/* 🔴🔴🔴 6.2Б ЧАСТЬ — НАЧАЛО (АВТОРИЗАЦИЯ, ВКЛАДКА ДРУЗЬЯ, ПРОФИЛЬ И КАРТА УРОКОВ) 🔴🔴🔴 */
+/* 🔴🔴🔴 6.2Б-1 ЧАСТЬ — НАЧАЛО (КАЛИБРОВКА АРЕНЫ, ИНИЦИАЛИЗАЦИЯ И ВХОД) 🔴🔴🔴 */
+  function getArenaCalibrationStep(gamesCount) {
+    if (gamesCount < 2) return 200;
+    if (gamesCount < 4) return 120;
+    if (gamesCount < 6) return 75;
+    if (gamesCount < 9) return 45;
+    if (gamesCount < 13) return 25;
+    return 12;
+  }
+
   function initApp() {
     setupStyleChoices();
     const activeName = localStorage.getItem('chessstyle_active_user');
@@ -1499,6 +1778,9 @@
       document.getElementById('authModal').classList.remove('hidden');
     } else {
       user = allUsers[activeName];
+      if (typeof user.arenaElo !== 'number') user.arenaElo = 800;
+      if (typeof user.arenaGames !== 'number') user.arenaGames = 0;
+      if (typeof user.rushBest !== 'number') user.rushBest = 0;
       applyBoardTheme();
       updateAllUI();
       updateFriendsBadge();
@@ -1532,10 +1814,14 @@
         return;
       }
       user = allUsers[name];
+      if (typeof user.arenaElo !== 'number') user.arenaElo = 800;
+      if (typeof user.arenaGames !== 'number') user.arenaGames = 0;
+      if (typeof user.rushBest !== 'number') user.rushBest = 0;
     } else {
       const sel = document.querySelector('.style-option.selected')?.dataset.style || 'attack';
       user = {
-        username: name, password: pass, elo: 600, unlockedId: 1, completed: [],
+        username: name, password: pass, elo: 600, arenaElo: 800, arenaGames: 0, rushBest: 0,
+        unlockedId: 1, completed: [],
         styles: { attack: 10, positional: 10, tactics: 10, defense: 10 },
         preferredStyle: sel, avatar: '♟️', flag: '🇩🇪', bio: 'Изучаю стилистические шахматы на ChessStyle Academy',
         botWins: { alice: 0, victor: 0, elena: 0, artur: 0, mark: 0 }, puzzlesSolved: 0,
@@ -1551,9 +1837,6 @@
     updateAllUI();
     updateFriendsBadge();
     initZeroConfigNetwork();
-    if (mqttConnected) {
-      mqttSubscribe(MQTT_PREFIX + "inbox/" + encodeURIComponent(user.username), 2);
-    }
   }
 
   function saveUser() {
@@ -1570,16 +1853,33 @@
     document.getElementById('regPassword').value = '';
     document.getElementById('authModal').classList.remove('hidden');
   }
-
+/* 🔴🔴🔴 6.2Б-1 ЧАСТЬ — КОНЕЦ 🔴🔴🔴 */
+/* 🔴🔴🔴 6.2Б-2 ЧАСТЬ — НАЧАЛО (ОБНОВЛЕНИЕ ИНТЕРФЕЙСА С ДВУМЯ РЕЙТИНГАМИ И КАРТОЙ УРОКОВ) 🔴🔴🔴 */
   function updateAllUI() {
     if (!user) return;
+    if (typeof user.arenaElo !== 'number') user.arenaElo = 800;
+    if (typeof user.arenaGames !== 'number') user.arenaGames = 0;
+    if (typeof user.rushBest !== 'number') user.rushBest = 0;
+
     const icons = { attack: '⚔️', positional: '🏛️', tactics: '⚡', defense: '🛡️' };
     document.getElementById('uiUsername').innerText = user.username;
     document.getElementById('uiStyleBadge').innerText = icons[user.preferredStyle] || '⚔️';
     document.getElementById('uiElo').innerText = user.elo;
+    const uiArena = document.getElementById('uiArenaElo');
+    if (uiArena) uiArena.innerText = user.arenaElo;
     document.getElementById('uiCompletedCount').innerText = user.completed.length;
     document.getElementById('welcomeTitle').innerText = `Привет, ${user.username}!`;
     document.getElementById('nextLessonBtnNum').innerText = user.unlockedId;
+
+    const arenaMain = document.getElementById('arenaMainElo');
+    const arenaCal = document.getElementById('arenaCalibrationBadge');
+    if (arenaMain) arenaMain.innerText = user.arenaElo;
+    if (arenaCal) {
+      const kStep = getArenaCalibrationStep(user.arenaGames);
+      arenaCal.innerText = user.arenaGames < 13
+        ? `Калибровка (партия ${user.arenaGames + 1}/13): шаг ±${kStep} Elo`
+        : `Стабильный рейтинг: шаг ±${kStep} Elo`;
+    }
 
     const curMeta = getLessonMeta(user.unlockedId);
     document.getElementById('currentTrainerName').innerText = TRAINERS[curMeta.trainerId].name;
@@ -1596,6 +1896,10 @@
     document.getElementById('profFlag').innerText = user.flag;
     document.getElementById('profBio').innerText = user.bio;
     document.getElementById('profElo').innerText = user.elo + ' Elo';
+    const profArena = document.getElementById('profArenaElo');
+    if (profArena) profArena.innerText = user.arenaElo + ' Elo';
+    const profRush = document.getElementById('profRushBest');
+    if (profRush) profRush.innerText = user.rushBest + ' задач';
     document.getElementById('profLessonsCount').innerText = `${user.completed.length}/1000`;
     document.getElementById('profPuzzlesSolved').innerText = user.puzzlesSolved;
     const totalWins = Object.values(user.botWins).reduce((a, b) => a + b, 0);
@@ -1632,9 +1936,11 @@
   }
 
   function switchView(view) {
-    ['viewDashboard', 'viewBots', 'viewPlayers', 'viewFriends', 'viewProfile', 'viewWorkspace'].forEach(id => document.getElementById(id).classList.add('hidden'));
-    ['navDashboard', 'navBots', 'navPlayers', 'navFriends', 'navProfile'].forEach(id => document.getElementById(id)?.classList.remove('active'));
+    if (typeof stopChessClocks === 'function') stopChessClocks();
+    ['viewDashboard', 'viewArena', 'viewBots', 'viewPlayers', 'viewFriends', 'viewProfile', 'viewWorkspace'].forEach(id => document.getElementById(id)?.classList.add('hidden'));
+    ['navDashboard', 'navArena', 'navRush', 'navBots', 'navPlayers', 'navFriends', 'navProfile'].forEach(id => document.getElementById(id)?.classList.remove('active'));
     if (view === 'dashboard') { document.getElementById('viewDashboard').classList.remove('hidden'); document.getElementById('navDashboard').classList.add('active'); }
+    if (view === 'arena') { document.getElementById('viewArena').classList.remove('hidden'); document.getElementById('navArena').classList.add('active'); updateAllUI(); }
     if (view === 'bots') { document.getElementById('viewBots').classList.remove('hidden'); document.getElementById('navBots').classList.add('active'); }
     if (view === 'players') { document.getElementById('viewPlayers').classList.remove('hidden'); document.getElementById('navPlayers').classList.add('active'); loadGlobalPlayers(false); }
     if (view === 'friends') { document.getElementById('viewFriends').classList.remove('hidden'); document.getElementById('navFriends').classList.add('active'); renderFriendsView(); }
@@ -1671,7 +1977,7 @@
     }
     grid.innerHTML = html;
   }
-/* 🔴🔴🔴 6.2Б ЧАСТЬ — КОНЕЦ 🔴🔴🔴 */
+/* 🔴🔴🔴 6.2Б-2 ЧАСТЬ — КОНЕЦ 🔴🔴🔴 */
 
 
 /* 🔴🔴🔴 7 ЧАСТЬ — НАЧАЛО (ДВИЖОК УРОКОВ, ПОРТРЕТЫ И ОЗВУЧКА ТРЕНЕРОВ) 🔴🔴🔴 */
@@ -1829,181 +2135,501 @@
 
 
 
-/* 🔴🔴🔴 8 ЧАСТЬ — НАЧАЛО (СПАРРИНГ, ИГРА С ТРЕНЕРАМИ, КООРДИНАТЫ И SVG-ФИГУРЫ) 🔴🔴🔴 */
-  function startLessonSparring() {
-    const sp = activeLesson.sparring;
-    game.load(sp.fen);
-    playerColor = sp.color;
-    boardFlipped = (playerColor === 'b');
+/* 🔴🔴🔴 8А ЧАСТЬ — НАЧАЛО (УРОКИ, СВОБОДНАЯ ИГРА С ТРЕНЕРАМИ И КАЛИБРОВКА) 🔴🔴🔴 */
+  let clockWhiteSec = 0, clockBlackSec = 0, clockIncrement = 0, clockInterval = null, clocksEnabled = false;
+  let arenaOpponentObj = null;
+  let rushScore = 0, rushStrikes = 0, rushTimeLeft = 180, rushTimer = null, rushCurrentPuzzle = null;
+  let gameHistoryLog = []; // Журнал ходов и оценок для экрана анализа партии
+
+  function getTrainerAvatarHtml(trainer) {
+    const customUrl = (typeof TRAINER_PHOTO_URLS !== 'undefined' && TRAINER_PHOTO_URLS[trainer.id])
+      ? TRAINER_PHOTO_URLS[trainer.id].trim()
+      : "";
+    if (customUrl) {
+      return `<img src="${customUrl}" alt="${trainer.name}" style="width:100%; height:100%; object-fit:cover; display:block;" onerror="this.outerHTML=FALLBACK_AVATARS['${trainer.id}']" />`;
+    }
+    return FALLBACK_AVATARS[trainer.id] || `<span style="font-size:24px;">♟️</span>`;
+  }
+
+  function renderTrainersPlayGrid() {
+    const grid = document.getElementById('trainersPlayGrid');
+    if (!grid) return;
+    grid.innerHTML = Object.values(TRAINERS).map(t => `
+      <div class="card" style="display:flex; flex-direction:column; justify-content:space-between; gap:14px;">
+        <div style="display:flex; align-items:center; gap:12px;">
+          <div style="width:52px; height:52px; border-radius:50%; background:${t.color}; overflow:hidden; flex-shrink:0; border:2px solid rgba(255,255,255,0.2);">
+            ${getTrainerAvatarHtml(t)}
+          </div>
+          <div>
+            <div style="font-weight:700; font-size:16px;">${t.name}</div>
+            <div style="font-size:12px; color:#81b64c; font-weight:700;">Рейтинг: ${t.elo} Elo</div>
+          </div>
+        </div>
+        <p style="font-size:13px; color:#bababa; line-height:1.4;">${t.desc}</p>
+        <button class="btn-primary" onclick="startFreeBotGame('${t.id}')">⚔️ Играть с ${t.name.split(' ')[0]}</button>
+      </div>
+    `).join('');
+  }
+
+  function startNextUnlockedLesson() { openLesson(user.unlockedId); }
+
+  function openLesson(id) {
+    stopChessClocks();
+    document.getElementById('clocksBar')?.classList.add('hidden');
+    wsMode = 'lesson';
+    activeLessonId = id;
+    activeLesson = getLessonMeta(id);
+    activeBotTrainer = TRAINERS[activeLesson.trainerId];
+    playerColor = 'w';
+    boardFlipped = false;
     lastMoveSquares = [];
+    gameHistoryLog = [];
+
+    document.getElementById('wsTitle').innerText = activeLesson.title;
+    document.getElementById('phasePills').classList.remove('hidden');
+    const av = document.getElementById('wsCoachAvatar');
+    av.style.background = activeBotTrainer.color;
+    av.innerHTML = getTrainerAvatarHtml(activeBotTrainer);
+    document.getElementById('wsCoachName').innerText = activeBotTrainer.name;
+    document.getElementById('wsCoachRole').innerText = `${activeBotTrainer.role} • Elo ${activeBotTrainer.elo}`;
+
+    switchView('workspace');
+    startTheoryPhase();
+  }
+
+  function startTheoryPhase() {
+    lessonPhase = 'theory';
+    stepIdx = 0;
+    updatePhasePills('pillTheory');
+    loadTheoryStep();
+  }
+
+  function loadTheoryStep() {
+    const step = activeLesson.theory.at(stepIdx);
+    game.load(step.fen);
+    selectedSq = null;
+    lastMoveSquares = [];
+    setCoachMessage(step.text);
+    document.getElementById('wsStatusBadge').innerText = `Теория: шаг ${stepIdx + 1} из ${activeLesson.theory.length}`;
+    document.getElementById('moveListBox').innerHTML = '';
+
+    const ctrl = document.getElementById('wsControls');
+    if (step.expected) {
+      ctrl.innerHTML = `<div style="font-size:13px; color:#81b64c; text-align:center; padding:8px; background:#262421; border-radius:6px;">👉 Сделай указанный ход на доске</div>`;
+    } else {
+      ctrl.innerHTML = `<button class="btn-primary" style="width:100%" onclick="nextTheoryStep()">Понятно, дальше ▶</button>`;
+    }
+    renderBoard(step.highlights, step.arrows);
+  }
+
+  function nextTheoryStep() {
+    stepIdx++;
+    if (stepIdx < activeLesson.theory.length) loadTheoryStep();
+    else startPuzzlesPhase();
+  }
+
+  function startPuzzlesPhase() {
+    lessonPhase = 'puzzles';
+    stepIdx = 0;
+    updatePhasePills('pillPuzzles');
+    loadPuzzleStep();
+  }
+
+  function loadPuzzleStep() {
+    const pz = activeLesson.puzzles.at(stepIdx);
+    game.load(pz.fen);
+    selectedSq = null;
+    lastMoveSquares = [];
+    setCoachMessage(pz.prompt);
+    document.getElementById('wsStatusBadge').innerText = `Стилистическая задача ${stepIdx + 1} из ${activeLesson.puzzles.length}`;
+
+    const ctrl = document.getElementById('wsControls');
+    ctrl.innerHTML = pz.branches.map((b, i) => `
+      <button class="branch-btn" onclick="choosePuzzleBranch(${i})">
+        <div style="font-weight:700; font-size:14px;">${b.label}</div>
+        <div style="font-size:12px; color:#aaa; margin-top:2px;">Ход: <b>${b.san}</b></div>
+      </button>
+    `).join('');
+    renderBoard([], []);
+  }
+
+  function choosePuzzleBranch(idx) {
+    const pz = activeLesson.puzzles.at(stepIdx);
+    const br = pz.branches.at(idx);
+    const made = game.move(br.san);
+    if (made) lastMoveSquares = [made.from, made.to];
+    playMoveSound(made?.captured);
+    user.styles[br.style] = Math.min(100, user.styles[br.style] + 3);
+    user.puzzlesSolved++;
+    saveUser(); updateAllUI();
+
+    setCoachMessage(`<b>Отличный ход (${br.san})!</b> ${br.reply}<br><span style="color:#81b64c; font-size:12px;">+3 к ветке «${br.style}»</span>`);
+    renderBoard([], []);
+
+    document.getElementById('wsControls').innerHTML = `
+      <button class="btn-primary" style="width:100%" onclick="nextPuzzleStep()">Перейти к спаррингу с тренером ▶</button>
+    `;
+  }
+
+  function nextPuzzleStep() {
+    stepIdx++;
+    if (stepIdx < activeLesson.puzzles.length) loadPuzzleStep();
+    else startSparringPhase();
+  }
+
+  function startSparringPhase() {
+    lessonPhase = 'sparring';
     sparringMovesCount = 0;
-    setCoachMessage(sp.goal);
-    document.getElementById('wsStatusBadge').innerText = `Спарринг: 0 / ${sp.targetMoves} ходов`;
+    updatePhasePills('pillSparring');
+    game.load(activeLesson.sparring.fen);
+    playerColor = game.turn();
+    boardFlipped = (playerColor === 'b');
+    selectedSq = null;
+    lastMoveSquares = [];
+    gameHistoryLog = [{ fen: game.fen(), san: "Старт", eval: evaluatePosition(), badge: "" }];
+
+    setCoachMessage(`<b>Фаза спарринга!</b> ${activeLesson.sparring.goalText}`);
+    document.getElementById('wsStatusBadge').innerText = `Спарринг: 0 / ${activeLesson.sparring.targetMoves} ходов`;
     document.getElementById('moveListBox').innerHTML = '';
     document.getElementById('wsControls').innerHTML = `
-      <div style="display:flex; gap:8px; margin-bottom:8px;">
-        <button class="btn-secondary" style="flex:1" onclick="flipBoard()">🔄 Перевернуть</button>
-        <button class="btn-secondary" style="flex:1" onclick="startLessonSparring()">↺ Начать заново</button>
-      </div>
-      <button class="btn-secondary" id="btnSoundToggle" style="width:100%" onclick="toggleSound()">${soundEnabled ? '🔊 Звук ВКЛ' : '🔇 Звук ВЫКЛ'}</button>`;
+      <button class="btn-secondary" style="width:100%" onclick="startSparringPhase()">🔄 Начать спарринг заново</button>
+    `;
     renderBoard([], []);
-    if (game.turn() !== playerColor) setTimeout(makeBotMove, 500);
+  }
+
+  function completeCurrentLesson() {
+    if (!user.completed.includes(activeLessonId)) {
+      user.completed.push(activeLessonId);
+      user.elo += 15;
+    }
+    if (activeLessonId === user.unlockedId && user.unlockedId < 1000) {
+      user.unlockedId++;
+    }
+    saveUser(); updateAllUI();
+    setCoachMessage(`🎉 <b>Занятие №${activeLessonId} успешно пройдено!</b> Рейтинг обучения вырос (+15 Elo), открыт Урок №${user.unlockedId}.`);
+    document.getElementById('wsControls').innerHTML = `
+      <button class="btn-primary" style="width:100%; margin-bottom:8px;" onclick="openLesson(${user.unlockedId})">Следующий урок №${user.unlockedId} ▶</button>
+      <button class="btn-secondary" style="width:100%" onclick="switchView('dashboard')">На карту уроков</button>
+    `;
+  }
+
+  function openCalibration() {
+    stopChessClocks();
+    document.getElementById('clocksBar')?.classList.add('hidden');
+    wsMode = 'calibration';
+    stepIdx = 0;
+    calScore = 0;
+    activeBotTrainer = TRAINERS.elena;
+    document.getElementById('wsTitle').innerText = "🎯 Калибровочный тест уровня";
+    document.getElementById('phasePills').classList.add('hidden');
+    const av = document.getElementById('wsCoachAvatar');
+    av.style.background = activeBotTrainer.color;
+    av.innerHTML = getTrainerAvatarHtml(activeBotTrainer);
+    document.getElementById('wsCoachName').innerText = activeBotTrainer.name;
+    document.getElementById('wsCoachRole').innerText = "Экзаменатор академии";
+    switchView('workspace');
+    loadCalibrationStep();
+  }
+
+  function loadCalibrationStep() {
+    const task = CALIBRATION_TASKS.at(stepIdx);
+    game.load(task.fen);
+    playerColor = game.turn();
+    boardFlipped = (playerColor === 'b');
+    selectedSq = null;
+    lastMoveSquares = [];
+    setCoachMessage(`<b>Позиция ${stepIdx + 1} из 3:</b> ${task.prompt}`);
+    document.getElementById('wsStatusBadge').innerText = `Калибровка: ${stepIdx + 1} / 3`;
+    document.getElementById('wsControls').innerHTML = `<div style="font-size:13px; color:#aaa; text-align:center;">Сделай лучший ход на доске</div>`;
+    renderBoard([], []);
+  }
+
+  function advanceCalibration(isGood) {
+    if (isGood) calScore++;
+    stepIdx++;
+    if (stepIdx < CALIBRATION_TASKS.length) {
+      loadCalibrationStep();
+    } else {
+      let msg = "";
+      if (calScore === 3) {
+        user.unlockedId = Math.max(user.unlockedId, 351);
+        user.elo = Math.max(user.elo, 1200);
+        msg = "🏆 Блестяще (3/3)! Тебе открыты Уроки 1–351 (Уровень 3: Елена WFM)!";
+      } else if (calScore === 2) {
+        user.unlockedId = Math.max(user.unlockedId, 151);
+        user.elo = Math.max(user.elo, 900);
+        msg = "👏 Отлично (2/3)! Тебе открыты Уроки 1–151 (Уровень 2: Тренер Виктор)!";
+      } else {
+        msg = "👍 Хорошая разминка! Рекомендуем начать с Урока №1 с Тренером Алисой.";
+      }
+      saveUser(); updateAllUI();
+      setCoachMessage(msg);
+      document.getElementById('wsControls').innerHTML = `<button class="btn-primary" style="width:100%" onclick="switchView('dashboard')">Перейти к открытым урокам ▶</button>`;
+    }
+  }
+/* 🔴🔴🔴 8А ЧАСТЬ — КОНЕЦ 🔴🔴🔴 */
+/* 🔴🔴🔴 8Б-1 ЧАСТЬ — НАЧАЛО (ШАХМАТНЫЕ ЧАСЫ И СВОБОДНАЯ ИГРА С ТРЕНЕРАМИ) 🔴🔴🔴 */
+  function stopChessClocks() {
+    if (clockInterval) { clearInterval(clockInterval); clockInterval = null; }
+    if (rushTimer) { clearInterval(rushTimer); rushTimer = null; }
+  }
+
+  function exitWorkspace() {
+    stopChessClocks();
+    if (wsMode === 'arena') switchView('arena');
+    else if (wsMode === 'bot') switchView('bots');
+    else switchView('dashboard');
+  }
+
+  function formatTimeSec(sec) {
+    const s = Math.max(0, Math.floor(sec));
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+  }
+
+  function setupChessClocks(baseSec, incSec, oppLabel) {
+    stopChessClocks();
+    const bar = document.getElementById('clocksBar');
+    if (!baseSec || baseSec <= 0) {
+      clocksEnabled = false;
+      bar?.classList.add('hidden');
+      return;
+    }
+    clocksEnabled = true;
+    clockWhiteSec = baseSec;
+    clockBlackSec = baseSec;
+    clockIncrement = incSec || 0;
+    bar?.classList.remove('hidden');
+
+    document.getElementById('clockOpponentLabel').innerText = (playerColor === 'w' ? '⚫ ' : '⚪ ') + oppLabel;
+    document.getElementById('clockPlayerLabel').innerText = (playerColor === 'w' ? '⚪ ' : '⚫ ') + (user?.username || 'Вы');
+    updateClocksUI();
+
+    clockInterval = setInterval(() => {
+      if (game.game_over() || (wsMode !== 'bot' && wsMode !== 'arena')) {
+        stopChessClocks();
+        return;
+      }
+      if (game.turn() === 'w') clockWhiteSec--;
+      else clockBlackSec--;
+      updateClocksUI();
+
+      if (clockWhiteSec <= 0 || clockBlackSec <= 0) {
+        stopChessClocks();
+        const playerLostOnTime = (playerColor === 'w' && clockWhiteSec <= 0) || (playerColor === 'b' && clockBlackSec <= 0);
+        if (wsMode === 'arena') finishArenaMatch(playerLostOnTime ? 'loss' : 'win', 'Время вышло!');
+        else finishBotGame(playerLostOnTime ? 'loss' : 'win', 'Время вышло!');
+      }
+    }, 1000);
+  }
+
+  function addClockIncrement(turnColorThatJustMoved) {
+    if (!clocksEnabled || clockIncrement <= 0) return;
+    if (turnColorThatJustMoved === 'w') clockWhiteSec += clockIncrement;
+    else clockBlackSec += clockIncrement;
+    updateClocksUI();
+  }
+
+  function updateClocksUI() {
+    if (!clocksEnabled) return;
+    const pTime = playerColor === 'w' ? clockWhiteSec : clockBlackSec;
+    const oTime = playerColor === 'w' ? clockBlackSec : clockWhiteSec;
+    const pBox = document.getElementById('clockPlayerBox');
+    const oBox = document.getElementById('clockOpponentBox');
+
+    document.getElementById('clockPlayerTime').innerText = formatTimeSec(pTime);
+    document.getElementById('clockOpponentTime').innerText = formatTimeSec(oTime);
+
+    const isPlayerTurn = game.turn() === playerColor;
+    pBox.classList.toggle('active-clock', isPlayerTurn);
+    oBox.classList.toggle('active-clock', !isPlayerTurn);
+    pBox.classList.toggle('low-time', pTime <= 20);
+    oBox.classList.toggle('low-time', oTime <= 20);
   }
 
   function startFreeBotGame(trainerId) {
     wsMode = 'bot';
-    activeTrainer = TRAINERS[trainerId];
+    activeBotTrainer = TRAINERS[trainerId];
+    activeBotStyle = document.getElementById('botStyleMode').value;
     playerColor = document.getElementById('botPlayerColor').value;
-    const styleMode = document.getElementById('botStyleMode').value;
+    const [baseSec, incSec] = (document.getElementById('botTimeControl')?.value || '0|0').split('|').map(Number);
+
     boardFlipped = (playerColor === 'b');
-    lastMoveSquares = [];
     game.reset();
-    document.getElementById('wsTitle').innerText = `Партия: ${user.username} vs ${activeTrainer.name}`;
+    selectedSq = null;
+    lastMoveSquares = [];
+    gameHistoryLog = [{ fen: game.fen(), san: "Старт", eval: 0, badge: "" }];
+
+    document.getElementById('wsTitle').innerText = `Партия: ${user.username} vs ${activeBotTrainer.name}`;
     document.getElementById('phasePills').classList.add('hidden');
-    document.getElementById('wsStatusBadge').innerText = `Режим: ${styleMode === 'attack' ? '⚔️ Атака' : styleMode === 'positional' ? '🏛️ Позиция' : '⚖️ Классика'}`;
-    setupCoachHeader(activeTrainer);
-    setCoachMessage(`Привет! Я ${activeTrainer.name}. Сыграем отличную партию! Твой ход.`);
+    document.getElementById('wsStatusBadge').innerText = `Рейтинг тренера: ${activeBotTrainer.elo}`;
+
+    const av = document.getElementById('wsCoachAvatar');
+    av.style.background = activeBotTrainer.color;
+    av.innerHTML = getTrainerAvatarHtml(activeBotTrainer);
+    document.getElementById('wsCoachName').innerText = activeBotTrainer.name;
+    document.getElementById('wsCoachRole').innerText = `${activeBotTrainer.role} • Elo ${activeBotTrainer.elo}`;
+
+    setCoachMessage(`Партия началась! Удачи против ${activeBotTrainer.name}.`);
     document.getElementById('moveListBox').innerHTML = '';
     document.getElementById('wsControls').innerHTML = `
-      <div style="display:flex; gap:8px; margin-bottom:8px;">
-        <button class="btn-secondary" style="flex:1" onclick="flipBoard()">🔄 Доска</button>
+      <div style="display:flex; gap:8px;">
+        <button class="btn-secondary" style="flex:1" onclick="flipBoard()">🔄 Перевернуть доску</button>
         <button class="btn-secondary" style="flex:1; color:#e06c75;" onclick="resignBotGame()">🏳️ Сдаться</button>
-      </div>
-      <button class="btn-secondary" id="btnSoundToggle" style="width:100%" onclick="toggleSound()">${soundEnabled ? '🔊 Звук ВКЛ' : '🔇 Звук ВЫКЛ'}</button>`;
+      </div>`;
+
     switchView('workspace');
+    setupChessClocks(baseSec, incSec, activeBotTrainer.name);
     renderBoard([], []);
-    if (game.turn() !== playerColor) setTimeout(makeBotMove, 500);
+    if (playerColor === 'b') setTimeout(makeBotMove, 500);
   }
 
   function resignBotGame() {
-    setCoachMessage("Не расстраивайся! Попробуй проанализировать ошибки и сыграть реванш.");
-    document.getElementById('wsControls').innerHTML = `<button class="btn-primary" style="width:100%" onclick="startFreeBotGame('${activeTrainer.id}')">🔄 Сыграть реванш</button>`;
+    stopChessClocks();
+    if (wsMode === 'arena') finishArenaMatch('loss', 'Вы сдались.');
+    else finishBotGame('loss', 'Вы сдались в этой партии.');
+  }
+/* 🔴🔴🔴 8Б-1 ЧАСТЬ — КОНЕЦ 🔴🔴🔴 */
+/* 🔴🔴🔴 8Б-2 ЧАСТЬ — НАЧАЛО (ОНЛАЙН-АРЕНА С КАЛИБРОВКОЙ И ТАКТИЧЕСКИЙ ШТУРМ) 🔴🔴🔴 */
+  function findOnlineArenaOpponent() {
+    const btn = document.getElementById('btnFindOnlineMatch');
+    const st = document.getElementById('arenaSearchStatus');
+    btn.disabled = true;
+    st.classList.remove('hidden');
+
+    setTimeout(() => {
+      btn.disabled = false;
+      st.classList.add('hidden');
+
+      const myArena = user.arenaElo || 800;
+      const basePick = ARENA_OPPONENTS[Math.floor(Math.random() * ARENA_OPPONENTS.length)];
+      const oppElo = Math.max(500, myArena + Math.floor(Math.random() * 90) - 45);
+
+      let depth = 1, noise = 2.4;
+      if (oppElo >= 2000) { depth = 3; noise = 0.08; }
+      else if (oppElo >= 1650) { depth = 3; noise = 0.25; }
+      else if (oppElo >= 1300) { depth = 2; noise = 0.55; }
+      else if (oppElo >= 1000) { depth = 2; noise = 1.1; }
+
+      arenaOpponentObj = {
+        name: basePick.name,
+        flag: basePick.flag,
+        avatar: basePick.avatar,
+        elo: oppElo,
+        style: basePick.style,
+        depth: depth,
+        noise: noise
+      };
+
+      activeBotTrainer = {
+        id: 'arena',
+        name: `${arenaOpponentObj.name} ${arenaOpponentObj.flag}`,
+        elo: arenaOpponentObj.elo,
+        depth: arenaOpponentObj.depth,
+        noise: arenaOpponentObj.noise,
+        color: '#38bdf8'
+      };
+      activeBotStyle = arenaOpponentObj.style;
+
+      const colorChoice = document.getElementById('arenaPlayerColor').value;
+      playerColor = colorChoice === 'random' ? (Math.random() < 0.5 ? 'w' : 'b') : colorChoice;
+      const [baseSec, incSec] = (document.getElementById('arenaTimeControl').value || '300|0').split('|').map(Number);
+
+      wsMode = 'arena';
+      boardFlipped = (playerColor === 'b');
+      game.reset();
+      selectedSq = null;
+      lastMoveSquares = [];
+      gameHistoryLog = [{ fen: game.fen(), san: "Старт", eval: 0, badge: "" }];
+
+      document.getElementById('wsTitle').innerText = `⚔️ Онлайн-Арена: ${user.username} (${myArena}) vs ${arenaOpponentObj.name} (${oppElo})`;
+      document.getElementById('phasePills').classList.add('hidden');
+      document.getElementById('wsStatusBadge').innerText = `Рейтинговый матч • Шаг ±${getArenaCalibrationStep(user.arenaGames || 0)} Elo`;
+
+      const av = document.getElementById('wsCoachAvatar');
+      av.style.background = '#38bdf8';
+      av.innerHTML = `<span style="font-size:26px;">${arenaOpponentObj.avatar}</span>`;
+      document.getElementById('wsCoachName').innerText = `${arenaOpponentObj.name} ${arenaOpponentObj.flag}`;
+      document.getElementById('wsCoachRole').innerText = `Соперник в сети • Рейтинг ${oppElo} Elo`;
+
+      setCoachMessage(`Соперник найден! Вы играете ${playerColor === 'w' ? 'Белыми' : 'Черными'}. Удачи в рейтинговой партии!`);
+      document.getElementById('moveListBox').innerHTML = '';
+      document.getElementById('wsControls').innerHTML = `
+        <div style="display:flex; gap:8px;">
+          <button class="btn-secondary" style="flex:1" onclick="flipBoard()">🔄 Перевернуть доску</button>
+          <button class="btn-secondary" style="flex:1; color:#e06c75;" onclick="resignBotGame()">🏳️ Сдаться</button>
+        </div>`;
+
+      switchView('workspace');
+      setupChessClocks(baseSec, incSec, arenaOpponentObj.name);
+      renderBoard([], []);
+      if (playerColor === 'b') setTimeout(makeBotMove, 900);
+    }, 1200);
   }
 
-  function openCalibration() {
-    wsMode = 'calibration';
-    calScore = 0; stepIdx = 0;
-    activeTrainer = TRAINERS.elena;
-    document.getElementById('wsTitle').innerText = "🎯 Калибровка стартового рейтинга Elo";
+  function openPuzzleRush() {
+    stopChessClocks();
+    document.getElementById('clocksBar')?.classList.add('hidden');
+    wsMode = 'rush';
+    rushScore = 0;
+    rushStrikes = 0;
+    rushTimeLeft = 180;
+
+    document.getElementById('wsTitle').innerText = "⚡ Тактический штурм (3 минуты / до 3 ошибок)";
     document.getElementById('phasePills').classList.add('hidden');
-    setupCoachHeader(TRAINERS.elena);
+    const av = document.getElementById('wsCoachAvatar');
+    av.style.background = '#f59e0b';
+    av.innerHTML = `<span style="font-size:26px;">⚡</span>`;
+    document.getElementById('wsCoachName').innerText = "Режим Штурма";
+    document.getElementById('wsCoachRole').innerText = `Рекорд: ${user?.rushBest || 0} задач`;
+    document.getElementById('moveListBox').innerHTML = '';
+
     switchView('workspace');
-    loadCalibrationTask();
+    loadNextRushPuzzle();
+
+    rushTimer = setInterval(() => {
+      rushTimeLeft--;
+      document.getElementById('wsStatusBadge').innerText = `⏱️ ${formatTimeSec(rushTimeLeft)} | ✅ Решено: ${rushScore} | ❌ Ошибок: ${rushStrikes}/3`;
+      if (rushTimeLeft <= 0) finishPuzzleRush("Время вышло!");
+    }, 1000);
   }
 
-  function loadCalibrationTask() {
-    const t = CALIBRATION_TASKS.at(stepIdx);
-    game.load(t.fen);
+  function loadNextRushPuzzle() {
+    rushCurrentPuzzle = RUSH_PUZZLES.at(rushScore % RUSH_PUZZLES.length];
+    game.load(rushCurrentPuzzle.fen);
     playerColor = game.turn();
-    boardFlipped = false;
+    boardFlipped = (playerColor === 'b');
+    selectedSq = null;
     lastMoveSquares = [];
-    setCoachMessage(t.q);
-    document.getElementById('wsStatusBadge').innerText = `Тест ${stepIdx + 1} из ${CALIBRATION_TASKS.length}`;
-    document.getElementById('moveListBox').innerHTML = '';
-    document.getElementById('wsControls').innerHTML = `<button class="btn-secondary" style="width:100%" onclick="advanceCalibration(false)">Не знаю ход (пропустить)</button>`;
+    document.getElementById('wsStatusBadge').innerText = `⏱️ ${formatTimeSec(rushTimeLeft)} | ✅ Решено: ${rushScore} | ❌ Ошибок: ${rushStrikes}/3`;
+    setCoachMessage(`<b>Задача №${rushScore + 1}:</b> Найди лучший тактический удар! (${rushCurrentPuzzle.hint})`);
+    document.getElementById('wsControls').innerHTML = `<button class="btn-secondary" style="width:100%" onclick="finishPuzzleRush('Штурм завершен досрочно')">Завершить попытку</button>`;
     renderBoard([], []);
   }
 
-  function advanceCalibration(isCorrect) {
-    if (isCorrect) calScore++;
-    stepIdx++;
-    if (stepIdx < CALIBRATION_TASKS.length) {
-      loadCalibrationTask();
-    } else {
-      let newElo = 600, newUnlock = 1, msg = "Тебе отлично подойдет Уровень 1 с Тренером Алисой!";
-      if (calScore === 2) { newElo = 1050; newUnlock = 151; msg = "Отличный результат! Мы открыли тебе Уровень 2 (Тренер Виктор, Урок №151)!"; }
-      if (calScore >= 3) { newElo = 1450; newUnlock = 351; msg = "Блестяще! Твой уровень — Уровень 3 (Мастер ФИДЕ Елена, Урок №351)!"; }
-      user.elo = Math.max(user.elo, newElo);
-      user.unlockedId = Math.max(user.unlockedId, newUnlock);
+  function finishPuzzleRush(reason) {
+    stopChessClocks();
+    wsMode = 'lesson';
+    if (user && rushScore > (user.rushBest || 0)) {
+      user.rushBest = rushScore;
       saveUser(); updateAllUI();
-      setCoachMessage(`${msg} Начислен рейтинг: ${user.elo} Elo.`);
-      document.getElementById('wsControls').innerHTML = `<button class="btn-primary" style="width:100%" onclick="switchView('dashboard')">Перейти к урокам ▶</button>`;
     }
+    setCoachMessage(`🏁 <b>${reason}</b> Твой результат: <b>${rushScore}</b> решенных задач! (Личный рекорд: ${user?.rushBest || rushScore})`);
+    document.getElementById('wsControls').innerHTML = `
+      <button class="btn-primary" style="width:100%; margin-bottom:8px;" onclick="openPuzzleRush()">🔄 Сыграть еще раз</button>
+      <button class="btn-secondary" style="width:100%" onclick="switchView('dashboard')">На главную</button>
+    `;
   }
+/* 🔴🔴🔴 8Б-2 ЧАСТЬ — КОНЕЦ 🔴🔴🔴 */
 
-  // ОТРИСОВКА ДОСКИ 8x8 С КООРДИНАТАМИ, SVG-ФИГУРАМИ И ПОДСВЕТКОЙ ЛЕГАЛЬНЫХ ХОДОВ
-  function renderBoard(highlights = [], arrows = []) {
-    const boardEl = document.getElementById('chessBoard');
-    boardEl.innerHTML = '';
-    const filesStr = boardFlipped ? 'hgfedcba' : 'abcdefgh';
-    const ranksStr = boardFlipped ? '12345678' : '87654321';
 
-    const legalMoves = selectedSq ? game.moves({ square: selectedSq, verbose: true }) : [];
-
-    for (let r = 0; r < 8; r++) {
-      for (let f = 0; f < 8; f++) {
-        const fileChar = filesStr.charAt(f);
-        const rankChar = ranksStr.charAt(r);
-        const sq = fileChar + rankChar;
-        const origFile = 'abcdefgh'.indexOf(fileChar);
-        const origRank = '87654321'.indexOf(rankChar);
-        const isLight = (origFile + origRank) % 2 === 0;
-
-        const div = document.createElement('div');
-        div.className = `square ${isLight ? 'light' : 'dark'}`;
-        if (lastMoveSquares.includes(sq)) div.classList.add('last-move');
-        if (selectedSq === sq) div.classList.add('selected');
-        if (highlights.includes(sq)) div.classList.add('highlight');
-
-        const moveInfo = legalMoves.find(m => m.to === sq);
-        if (moveInfo) {
-          div.classList.add(moveInfo.captured ? 'legal-capture' : 'legal-dot');
-        }
-
-        // Цифры 1-8 в левом столбце и буквы a-h в нижней строке
-        if (f === 0) {
-          const rSpan = document.createElement('span');
-          rSpan.className = 'coord-rank';
-          rSpan.innerText = rankChar;
-          div.appendChild(rSpan);
-        }
-        if (r === 7) {
-          const fSpan = document.createElement('span');
-          fSpan.className = 'coord-file';
-          fSpan.innerText = fileChar;
-          div.appendChild(fSpan);
-        }
-
-        const piece = game.get(sq);
-        if (piece) {
-          div.insertAdjacentHTML('beforeend', getPieceSvg(piece.color + piece.type.toUpperCase()));
-        }
-        div.onclick = () => onSquareClick(sq);
-        boardEl.appendChild(div);
-      }
-    }
-    drawArrows(arrows);
-    updateEvalBar();
-  }
-
-  function drawArrows(arrows) {
-    const svg = document.getElementById('arrowLayer');
-    svg.innerHTML = `<defs><marker id="arrowhead" markerWidth="4" markerHeight="4" refX="2.5" refY="2" orient="auto"><polygon points="0 0, 4 2, 0 4" fill="#81b64c" /></marker></defs>`;
-    arrows.forEach(item => {
-      const from = item.from || item.at(0);
-      const to = item.to || item.at(1);
-      const color = item.color || '#81b64c';
-      const c1 = sqToCoords(from), c2 = sqToCoords(to);
-      svg.innerHTML += `<line x1="${c1.x}" y1="${c1.y}" x2="${c2.x}" y2="${c2.y}" stroke="${color}" stroke-width="14" stroke-linecap="round" opacity="0.85" marker-end="url(#arrowhead)" />`;
-    });
-  }
-
-  function sqToCoords(sq) {
-    let f = sq.charCodeAt(0) - 97;
-    let r = 8 - parseInt(sq.charAt(1));
-    if (boardFlipped) { f = 7 - f; r = 7 - r; }
-    return { x: f * 100 + 50, y: r * 100 + 50 };
-  }
-
-  function flipBoard() { boardFlipped = !boardFlipped; renderBoard([], []); }
-/* 🔴🔴🔴 8 ЧАСТЬ — КОНЕЦ 🔴🔴🔴 */
-
-/* 🔴🔴🔴 9А ЧАСТЬ — НАЧАЛО (ОБРАБОТКА ХОДОВ, СЕТЕВАЯ ПЕРЕДАЧА ХОДА И ОЦЕНКА ПОЗИЦИИ) 🔴🔴🔴 */
+/* 🔴🔴🔴 9А ЧАСТЬ — НАЧАЛО (ОБРАБОТКА ХОДОВ, ШТУРМ, АРЕНА И КЛАССИФИКАЦИЯ ХОДОВ !!/??) 🔴🔴🔴 */
   function onSquareClick(sq) {
-    if (game.game_over()) return;
+    if (game.game_over() || wsMode === 'review') return;
     if (!document.getElementById('promoOverlay').classList.contains('hidden')) return;
     if (wsMode === 'lesson' && lessonPhase === 'theory' && !activeLesson.theory.at(stepIdx).expected) return;
-    if ((wsMode === 'bot' || wsMode === 'net' || (wsMode === 'lesson' && lessonPhase === 'sparring')) && game.turn() !== playerColor) return;
+    if ((wsMode === 'bot' || wsMode === 'arena' || wsMode === 'net' || (wsMode === 'lesson' && lessonPhase === 'sparring')) && game.turn() !== playerColor) return;
 
     if (selectedSq) {
       const movingPiece = game.get(selectedSq);
@@ -2040,11 +2666,57 @@
     if (move) handlePlayerMove(move);
   }
 
+  function recordMoveForAnalysis(moveObj, isPlayer) {
+    const evalAfter = evaluatePosition();
+    const prevEval = gameHistoryLog.length > 0 ? gameHistoryLog.at(-1).eval : 0;
+    const swing = moveObj.color === 'w' ? (evalAfter - prevEval) : (prevEval - evalAfter);
+
+    let badge = '';
+    if (swing >= 2.2) badge = '!!';
+    else if (swing >= 0.6) badge = '!';
+    else if (swing <= -2.2) badge = '??';
+    else if (swing <= -0.9) badge = '?!';
+
+    gameHistoryLog.push({
+      fen: game.fen(),
+      san: moveObj.san,
+      eval: evalAfter,
+      badge: badge,
+      isPlayer: isPlayer
+    });
+
+    addMoveToNotation(moveObj.san, isPlayer, badge);
+  }
+
   function handlePlayerMove(move) {
     lastMoveSquares = [move.from, move.to];
     playMoveSound(move.captured);
 
-    // 1. Фаза Теории
+    // 1. Тактический штурм (Puzzle Rush)
+    if (wsMode === 'rush') {
+      const cleanSan = move.san.replace(/[+#]/g, '');
+      const expClean = rushCurrentPuzzle.best.replace(/[+#]/g, '');
+      if (cleanSan === expClean || game.in_checkmate()) {
+        rushScore++;
+        user.puzzlesSolved = (user.puzzlesSolved || 0) + 1;
+        saveUser(); updateAllUI();
+        renderBoard([], []);
+        setTimeout(loadNextRushPuzzle, 350);
+      } else {
+        rushStrikes++;
+        game.undo();
+        lastMoveSquares = [];
+        renderBoard([], []);
+        if (rushStrikes >= 3) {
+          finishPuzzleRush("3 ошибки — штурм окончен!");
+        } else {
+          setCoachMessage(`❌ Ошибка (${rushStrikes}/3)! Подсказка: ${rushCurrentPuzzle.hint}`);
+        }
+      }
+      return;
+    }
+
+    // 2. Фаза Теории
     if (wsMode === 'lesson' && lessonPhase === 'theory') {
       const exp = activeLesson.theory.at(stepIdx).expected;
       if (move.san.replace(/[+#]/g, '') === exp.replace(/[+#]/g, '')) {
@@ -2059,7 +2731,7 @@
       return;
     }
 
-    // 2. Фаза Задач
+    // 3. Фаза Задач
     if (wsMode === 'lesson' && lessonPhase === 'puzzles') {
       const pz = activeLesson.puzzles.at(stepIdx);
       const cleanSan = move.san.replace(/[+#]/g, '');
@@ -2074,7 +2746,7 @@
       return;
     }
 
-    // 3. Калибровка
+    // 4. Калибровка курса
     if (wsMode === 'calibration') {
       const ok = CALIBRATION_TASKS.at(stepIdx).good.includes(move.san);
       renderBoard([], []);
@@ -2082,9 +2754,9 @@
       return;
     }
 
-    // 4. Сетевая партия 1 на 1 с другом
+    // 5. Сетевая партия 1 на 1 с другом
     if (wsMode === 'net') {
-      addMoveToNotation(move.san, true);
+      recordMoveForAnalysis(move, true);
       renderBoard([], []);
       if (netOpponentName && netMatchRoom) {
         mqttPublish(MQTT_PREFIX + "inbox/" + encodeURIComponent(netOpponentName), {
@@ -2099,8 +2771,9 @@
       return;
     }
 
-    // 5. Спарринг или Свободная игра с тренером
-    addMoveToNotation(move.san, true);
+    // 6. Онлайн-Арена, Спарринг или Свободная игра с тренером
+    addClockIncrement(move.color);
+    recordMoveForAnalysis(move, true);
     renderBoard([], []);
 
     if (wsMode === 'lesson' && lessonPhase === 'sparring') {
@@ -2117,10 +2790,14 @@
     }
 
     if (game.game_over()) {
-      finishBotGame();
+      if (wsMode === 'arena') finishArenaMatch();
+      else finishBotGame();
       return;
     }
-    setTimeout(makeBotMove, 350);
+
+    // В Онлайн-арене соперник «думает» реалистичные 0.8–2.1 секунды
+    const thinkDelay = wsMode === 'arena' ? (800 + Math.floor(Math.random() * 1300)) : 350;
+    setTimeout(makeBotMove, thinkDelay);
   }
 
   function evaluatePosition(styleMode = 'balanced') {
@@ -2162,77 +2839,67 @@
   }
 /* 🔴🔴🔴 9А ЧАСТЬ — КОНЕЦ 🔴🔴🔴 */
 
-/* 🔴🔴🔴 9Б ЧАСТЬ — НАЧАЛО (ГРОССМЕЙСТЕРСКИЙ МИНИМАКС, QUIESCENCE SEARCH И ЗАКРЫТИЕ ФАЙЛА) 🔴🔴🔴 */
-  // Быстрая сортировка ходов: взятия старших фигур младшими (MVV-LVA) + шахи + контроль центра
-  function sortMovesSmart(moves) {
-    const valMap = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
-    return moves.sort((a, b) => {
-      let scoreA = (a.captured ? 100 : 0) + (a.san.includes('+') ? 60 : 0) + (a.san.includes('#') ? 1000 : 0);
-      let scoreB = (b.captured ? 100 : 0) + (b.san.includes('+') ? 60 : 0) + (b.san.includes('#') ? 1000 : 0);
-      if (['e4','d4','e5','d5','c5','f6','c6','f3','c3'].includes(a.to)) scoreA += 15;
-      if (['e4','d4','e5','d5','c5','f6','c6','f3','c3'].includes(b.to)) scoreB += 15;
-      return scoreB - scoreA;
-    });
+
+/* 🔴🔴🔴 9Б ЧАСТЬ — НАЧАЛО (ДВИЖОК, РЕЙТИНГ АРЕНЫ И ЭКРАН АНАЛИЗА ПАРТИИ) 🔴🔴🔴 */
+  function makeBotMove() {
+    if (game.game_over()) return;
+    const moves = game.moves({ verbose: true });
+    if (moves.length === 0) return;
+
+    const depth = activeBotTrainer?.depth || 1;
+    const noise = activeBotTrainer?.noise || 1.5;
+    const botColor = game.turn();
+    let bestMove = moves.at(0);
+    let bestScore = botColor === 'w' ? -99999 : 99999;
+
+    moves.sort(() => Math.random() - 0.5);
+
+    for (const m of moves) {
+      game.move(m);
+      let sc = minimax(depth - 1, -100000, 100000, botColor === 'b');
+      game.undo();
+
+      sc += (Math.random() - 0.5) * noise;
+      if (botColor === 'w' && sc > bestScore) { bestScore = sc; bestMove = m; }
+      if (botColor === 'b' && sc < bestScore) { bestScore = sc; bestMove = m; }
+    }
+
+    const made = game.move(bestMove);
+    if (made) {
+      lastMoveSquares = [made.from, made.to];
+      playMoveSound(made.captured);
+      addClockIncrement(made.color);
+      recordMoveForAnalysis(made, false);
+    }
+    renderBoard([], []);
+
+    if (wsMode === 'lesson' && lessonPhase === 'sparring') {
+      const target = activeLesson.sparring.targetMoves;
+      const evalVal = evaluatePosition();
+      const playerAdvantage = playerColor === 'w' ? evalVal : -evalVal;
+      if (sparringMovesCount >= target && playerAdvantage >= -0.5) {
+        completeCurrentLesson();
+        return;
+      }
+    }
+
+    if (game.game_over()) {
+      if (wsMode === 'arena') finishArenaMatch();
+      else finishBotGame();
+    }
   }
 
-  // Поиск спокойной позиции (Quiescence Search): бот НИКОГДА не обрывает расчет, если под боем фигура или король!
-  function quiescence(alpha, beta, isMaximizing, styleMode, qDepth = 0) {
-    const standPat = evaluatePosition(styleMode);
-    if (qDepth >= 4) return standPat;
-
-    if (isMaximizing) {
-      if (standPat >= beta) return beta;
-      if (standPat > alpha) alpha = standPat;
-      const moves = sortMovesSmart(game.moves({ verbose: true })).filter(m => m.captured || m.san.includes('+'));
-      for (const m of moves) {
-        game.move(m);
-        const score = quiescence(alpha, beta, false, styleMode, qDepth + 1);
-        game.undo();
-        if (score >= beta) return beta;
-        if (score > alpha) alpha = score;
-      }
-      return alpha;
-    } else {
-      if (standPat <= alpha) return alpha;
-      if (standPat < beta) beta = standPat;
-      const moves = sortMovesSmart(game.moves({ verbose: true })).filter(m => m.captured || m.san.includes('+'));
-      for (const m of moves) {
-        game.move(m);
-        const score = quiescence(alpha, beta, true, styleMode, qDepth + 1);
-        game.undo();
-        if (score <= alpha) return alpha;
-        if (score < beta) beta = score;
-      }
-      return beta;
-    }
-  }
-
-  let searchDeadline = 0;
-
-  function minimax(depth, alpha, beta, isMaximizing, styleMode) {
-    if (game.in_checkmate()) {
-      // Чем быстрее мат, тем выше его ценность
-      return isMaximizing ? (-9000 - depth * 10) : (9000 + depth * 10);
-    }
-    if (game.game_over()) return 0;
-
-    if (depth <= 0 || performance.now() > searchDeadline) {
-      return quiescence(alpha, beta, isMaximizing, styleMode, 0);
-    }
-
-    let moves = sortMovesSmart(game.moves({ verbose: true }));
-    // Умное сужение ветвления на больших глубинах без потери тактики
-    const beamLimit = depth >= 4 ? 14 : (depth >= 2 ? 10 : 8);
-    if (moves.length > beamLimit) moves = moves.slice(0, beamLimit);
-
+  function minimax(depth, alpha, beta, isMaximizing) {
+    if (depth <= 0 || game.game_over()) return evaluatePosition(activeBotStyle);
+    const moves = game.moves();
     if (isMaximizing) {
       let maxEval = -99999;
       for (const m of moves) {
         game.move(m);
-        const ev = minimax(depth - 1, alpha, beta, false, styleMode);
+        const ev = minimax(depth - 1, alpha, beta, false);
         game.undo();
-        if (ev > maxEval) maxEval = ev;
-        if (ev > alpha) alpha = ev;
+        maxEval = Math.max(maxEval, ev);
+        alpha = Math.max(alpha, ev);
         if (beta <= alpha) break;
       }
       return maxEval;
@@ -2240,127 +2907,173 @@
       let minEval = 99999;
       for (const m of moves) {
         game.move(m);
-        const ev = minimax(depth - 1, alpha, beta, true, styleMode);
+        const ev = minimax(depth - 1, alpha, beta, true);
         game.undo();
-        if (ev < minEval) minEval = ev;
-        if (ev < beta) beta = ev;
+        minEval = Math.min(minEval, ev);
+        beta = Math.min(beta, ev);
         if (beta <= alpha) break;
       }
       return minEval;
     }
   }
 
-  function makeBotMove() {
-    let moves = sortMovesSmart(game.moves({ verbose: true }));
-    if (moves.length === 0) { finishBotGame(); return; }
+  function finishArenaMatch(forcedResult = null, customReason = null) {
+    stopChessClocks();
+    let result = forcedResult;
+    let reason = customReason || "";
 
-    const styleMode = document.getElementById('botStyleMode')?.value || 'balanced';
-    const isBotWhite = (game.turn() === 'w');
-    const targetDepth = activeTrainer.depth; // 2, 3, 4, 5 или 6
-
-    // Бюджет времени на расчет (для Марка на глубине 6 выделяем до 900 мс, при этом каждый ход проверяется минимум на 3+Quiescence)
-    const timeBudgets = { alice: 120, victor: 250, elena: 450, artur: 700, mark: 950 };
-    searchDeadline = performance.now() + (timeBudgets[activeTrainer.id] || 400);
-
-    let chosen = moves.at(0);
-    let bestScore = isBotWhite ? -99999 : 99999;
-
-    for (const m of moves) {
-      game.move(m);
-      // Если этот ход ставит мгновенный мат — берем его сразу
+    if (!result) {
       if (game.in_checkmate()) {
-        chosen = m;
-        game.undo();
-        break;
+        const iWon = game.turn() !== playerColor;
+        result = iWon ? 'win' : 'loss';
+        reason = iWon ? "Вы поставили мат!" : "Вам поставили мат.";
+      } else {
+        result = 'draw';
+        reason = "Ничья (Пат или повторение).";
       }
-      const jitter = activeTrainer.id === 'alice' ? (Math.random() * 0.3 - 0.15) : 0;
-      const score = minimax(targetDepth - 1, -99999, 99999, !isBotWhite, styleMode) + jitter;
-      game.undo();
-
-      if (isBotWhite && score > bestScore) { bestScore = score; chosen = m; }
-      if (!isBotWhite && score < bestScore) { bestScore = score; chosen = m; }
     }
 
-    const made = game.move(chosen);
-    lastMoveSquares = [made.from, made.to];
-    playMoveSound(made.captured);
-    addMoveToNotation(made.san, false);
-    renderBoard([], []);
+    const kStep = getArenaCalibrationStep(user.arenaGames || 0);
+    let delta = 0;
+    if (result === 'win') delta = kStep;
+    else if (result === 'loss') delta = -Math.round(kStep * 0.85);
+    else delta = 0;
 
-    const phrases = [
-      `Я просчитал этот вариант на ${targetDepth} хода вперед! Чем ответишь?`,
-      "Хорошая борьба! Следи за защитой своих фигур.",
-      "Центр под контролем. Ищи активный план для своих фигур!",
-      "Не забывай про безопасность короля и взаимодействие ладей."
-    ];
-    if (Math.random() > 0.55) {
-      setCoachMessage(phrases.at(Math.floor(Math.random() * phrases.length)));
-    }
+    user.arenaElo = Math.max(300, (user.arenaElo || 800) + delta);
+    user.arenaGames = (user.arenaGames || 0) + 1;
+    saveUser();
+    updateAllUI();
 
-    if (game.game_over()) finishBotGame();
+    const signStr = delta > 0 ? `+${delta}` : `${delta}`;
+    const titlePrefix = result === 'win' ? '🏆 Победа в Арене!' : result === 'loss' ? '😔 Поражение в Арене' : '🤝 Ничья в Арене';
+    setCoachMessage(`<b>${titlePrefix}</b> ${reason}<br>Игровой рейтинг: <b>${user.arenaElo} Elo (${signStr})</b>`);
+
+    document.getElementById('wsControls').innerHTML = `
+      <button class="btn-primary" style="width:100%; margin-bottom:8px;" onclick="openGameAnalysis()">🔍 Анализ партии (!! / ??)</button>
+      <button class="btn-secondary" style="width:100%; margin-bottom:8px;" onclick="switchView('arena')">⚔️ Следующий соперник</button>
+      <button class="btn-secondary" style="width:100%" onclick="switchView('dashboard')">На главную</button>
+    `;
   }
 
-  function addMoveToNotation(san, isPlayer) {
+  function finishBotGame(forcedResult = null, customReason = null) {
+    stopChessClocks();
+    let msg = customReason || "Ничья (Пат или недостаток материала)!";
+    let won = false;
+
+    if (forcedResult === 'win') {
+      won = true;
+      msg = `🏆 Победа! ${customReason || ''} (+20 к рейтингу обучения)`;
+    } else if (forcedResult === 'loss') {
+      msg = customReason || "Партия завершена.";
+    } else if (game.in_checkmate()) {
+      const iWon = game.turn() !== playerColor;
+      if (iWon) {
+        won = true;
+        msg = `🏆 Победа! Ты поставил мат тренеру ${activeBotTrainer.name}! (+20 к рейтингу обучения)`;
+      } else {
+        msg = `Мат! ${activeBotTrainer.name} победил в этой партии.`;
+      }
+    }
+
+    if (won && activeBotTrainer?.id && user.botWins[activeBotTrainer.id] !== undefined) {
+      user.botWins[activeBotTrainer.id] = (user.botWins[activeBotTrainer.id] || 0) + 1;
+      user.elo += 20;
+      saveUser(); updateAllUI();
+    }
+
+    setCoachMessage(msg);
+    document.getElementById('wsControls').innerHTML = `
+      <button class="btn-primary" style="width:100%; margin-bottom:8px;" onclick="openGameAnalysis()">🔍 Анализ партии (!! / ??)</button>
+      <button class="btn-secondary" style="width:100%; margin-bottom:8px;" onclick="startFreeBotGame('${activeBotTrainer.id}')">🔄 Сыграть еще раз</button>
+      <button class="btn-secondary" style="width:100%" onclick="switchView('bots')">Выбрать другого тренера</button>
+    `;
+  }
+
+  // ЭКРАН ПОШАГОВОГО АНАЛИЗА ЗАВЕРШЕННОЙ ПАРТИИ
+  let analysisStepIdx = 0;
+
+  function openGameAnalysis() {
+    if (!gameHistoryLog || gameHistoryLog.length <= 1) {
+      alert("Сыграйте хотя бы несколько ходов для анализа!");
+      return;
+    }
+    wsMode = 'review';
+    analysisStepIdx = gameHistoryLog.length - 1;
+
+    let brilliant = 0, great = 0, inacc = 0, blunders = 0;
+    gameHistoryLog.forEach(item => {
+      if (!item.isPlayer) return;
+      if (item.badge === '!!') brilliant++;
+      if (item.badge === '!') great++;
+      if (item.badge === '?!') inacc++;
+      if (item.badge === '??') blunders++;
+    });
+
+    document.getElementById('wsTitle').innerText = "🔍 Анализ завершенной партии";
+    document.getElementById('wsStatusBadge').innerText = `!! ${brilliant} | ! ${great} | ?! ${inacc} | ?? ${blunders}`;
+
+    renderAnalysisStep(analysisStepIdx);
+  }
+
+  function renderAnalysisStep(idx) {
+    analysisStepIdx = Math.max(0, Math.min(gameHistoryLog.length - 1, idx));
+    const item = gameHistoryLog.at(analysisStepIdx);
+    game.load(item.fen);
+    lastMoveSquares = [];
+    renderBoard([], []);
+
+    const badgeDesc = {
+      '!!': '💎 <b>Блестящий ход (!!):</b> Решающий тактический или позиционный удар!',
+      '!':  '⭐ <b>Отличный ход (!):</b> Сильное продолжение, усиливающее позицию.',
+      '?!': '⚠️ <b>Неточность (?!):</b> Было более точное продолжение.',
+      '??': '💥 <b>Зевок (??):</b> Серьезная потеря материала или инициативы.'
+    };
+
+    const note = badgeDesc[item.badge] || (analysisStepIdx === 0 ? 'Начальная позиция партии.' : 'Нормальный развивающий ход.');
+    setCoachMessage(`<b>Ход ${analysisStepIdx} из ${gameHistoryLog.length - 1} (${item.san}):</b><br>${note}<br><span style="font-size:12px; color:#aaa;">Оценка позиции: ${(item.eval > 0 ? '+' : '') + item.eval.toFixed(1)}</span>`);
+
+    document.getElementById('wsControls').innerHTML = `
+      <div style="display:flex; gap:8px; margin-bottom:8px;">
+        <button class="btn-secondary" style="flex:1" onclick="renderAnalysisStep(analysisStepIdx - 1)">◀ Назад</button>
+        <button class="btn-secondary" style="flex:1" onclick="renderAnalysisStep(analysisStepIdx + 1)">Вперед ▶</button>
+      </div>
+      <button class="btn-primary" style="width:100%" onclick="exitWorkspace()">Завершить разбор</button>
+    `;
+  }
+
+  function setCoachMessage(html) { document.getElementById('wsCoachText').innerHTML = html; }
+
+  function updatePhasePills(activeId) {
+    ['pillTheory', 'pillPuzzles', 'pillSparring'].forEach(id => document.getElementById(id).classList.remove('active'));
+    document.getElementById(activeId).classList.add('active');
+  }
+
+  function addMoveToNotation(san, isPlayer, badge = '') {
     const box = document.getElementById('moveListBox');
-    const badge = isPlayer ? (san.includes('+') || san.includes('x') ? '<span class="badge-great">!</span>' : '<span class="badge-good">✓</span>') : '';
-    box.innerHTML += `<span class="move-badge">${san} ${badge}</span>`;
+    const moveIdx = gameHistoryLog.length - 1;
+    let badgeHtml = '';
+    if (badge === '!!') badgeHtml = `<span class="badge-brilliant"> !!</span>`;
+    else if (badge === '!') badgeHtml = `<span class="badge-great"> !</span>`;
+    else if (badge === '?!') badgeHtml = `<span class="badge-inaccuracy"> ?!</span>`;
+    else if (badge === '??') badgeHtml = `<span class="badge-blunder"> ??</span>`;
+    else if (isPlayer && !game.in_check()) badgeHtml = `<span class="badge-good"> ✓</span>`;
+
+    box.innerHTML += `<span class="move-badge" onclick="if(wsMode==='review') renderAnalysisStep(${moveIdx})">${san}${badgeHtml}</span>`;
     box.scrollTop = box.scrollHeight;
   }
 
-  function completeCurrentLesson() {
-    const id = activeLesson.id || user.unlockedId;
-    if (!user.completed.includes(id)) {
-      user.completed.push(id);
-      user.elo += 8;
-      if (user.unlockedId === id && id < 1000) user.unlockedId = id + 1;
-      saveUser(); updateAllUI();
-    }
-    setCoachMessage(`🎉 Блестяще! Занятие №${id} полностью пройдено! Твой рейтинг вырос до ${user.elo} Elo. Открыто Занятие №${user.unlockedId}.`);
-    document.getElementById('wsControls').innerHTML = `<button class="btn-primary" style="width:100%" onclick="openLesson(${user.unlockedId})">Перейти к Занятию №${user.unlockedId} ▶</button>`;
-  }
-
-  function finishBotGame() {
-    let resultText = "Ничья (Пат)!";
-    if (game.in_checkmate()) {
-      const playerWon = game.turn() !== playerColor;
-      if (playerWon) {
-        resultText = `🏆 Поздравляю! Ты поставил мат ${activeTrainer.name}! +20 Elo`;
-        user.elo += 20;
-        user.botWins[activeTrainer.id] = (user.botWins[activeTrainer.id] || 0) + 1;
-        saveUser(); updateAllUI();
-      } else {
-        resultText = `Мат! ${activeTrainer.name} оказался сильнее в этой партии.`;
-      }
-    }
-    setCoachMessage(resultText);
-    document.getElementById('wsControls').innerHTML = `<button class="btn-primary" style="width:100%" onclick="startFreeBotGame('${activeTrainer.id}')">🔄 Сыграть еще раз</button>`;
-  }
-
-  function exitWorkspace() {
-    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-    switchView('dashboard');
-    updateAllUI();
-  }
+  function flipBoard() { boardFlipped = !boardFlipped; renderBoard([], []); }
 
   function exportSave() {
-    const blob = new Blob([JSON.stringify(user, null, 2)], { type: 'application/json' });
+    const blob = new Blob([JSON.stringify(user, null, 2)], { type: "application/json" });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = `chessstyle_${user.username}.json`;
+    a.download = `chessstyle_${user.username}_elo${user.elo}.json`;
     a.click();
   }
 
-  function resetProfile() {
-    if (confirm("Сбросить текущий локальный профиль и создать новый?")) {
-      localStorage.removeItem('chessstyle_active_user');
-      location.reload();
-    }
-  }
-
   window.onload = initApp;
-/* 🔴🔴🔴 9Б ЧАСТЬ — КОНЕЦ (ФАЙЛ ПОЛНОСТЬЮ ЗАВЕРШЕН) 🔴🔴🔴 */
 </script>
 </body>
 </html>
-
-
+<!-- 🔴🔴🔴 9Б ЧАСТЬ — КОНЕЦ (ФАЙЛ ПОЛНОСТЬЮ ЗАВЕРШЕН) 🔴🔴🔴 -->

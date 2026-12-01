@@ -717,7 +717,7 @@
     }
   });
 /* 🔴🔴🔴 5.2Б-1 ЧАСТЬ — КОНЕЦ 🔴🔴🔴 */
-/* 🔴🔴🔴 5.2Б-2 ЧАСТЬ — НАЧАЛО (УРОКИ №9–10, БАЗА ШТУРМА И СОПЕРНИКИ АРЕНЫ) 🔴🔴🔴 */
+/* 🔴🔴🔴 5.2Б-2А ЧАСТЬ — НАЧАЛО (УРОКИ №9–10, БАЗА ШТУРМА И СОПЕРНИКИ АРЕНЫ) 🔴🔴🔴 */
   Object.assign(DETAILED_LESSONS, {
     9: {
       title: "Занятие №9: Матование одинокого короля ферзем и ладьей",
@@ -759,7 +759,6 @@
     }
   });
 
-  // БАЗА ЗАДАЧ ДЛЯ ТАКТИЧЕСКОГО ШТУРМА (PUZZLE RUSH)
   const RUSH_PUZZLES = [
     { fen: "6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1", best: "Rd8#", hint: "Мат по 8-й горизонтали!" },
     { fen: "r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4", best: "Qxf7#", hint: "Детский мат на поле f7!" },
@@ -771,7 +770,6 @@
     { fen: "2r3k1/5ppp/8/8/8/8/5PPP/2R3K1 w - - 0 1", best: "Rxc8#", hint: "Размен с матом по 8-му ряду!" }
   ];
 
-  // ПУЛ ОНЛАЙН-СОПЕРНИКОВ АРЕНЫ (АДАПТИВНАЯ СИЛА И РЕАЛИСТИЧНЫЕ ПРОФИЛИ)
   const ARENA_OPPONENTS = [
     { name: "Alexey_K99", flag: "🇷🇺", avatar: "♞", baseElo: 700, style: "attack" },
     { name: "TaktikMaster", flag: "🇩🇪", avatar: "⚡", baseElo: 950, style: "tactics" },
@@ -780,6 +778,75 @@
     { name: "Marco_V", flag: "🇮🇹", avatar: "♝", baseElo: 1550, style: "positional" },
     { name: "NordicKnight", flag: "🇸🇪", avatar: "🛡️", baseElo: 1800, style: "defense" },
     { name: "GrandTactician", flag: "🇺🇸", avatar: "♚", baseElo: 2100, style: "tactics" }
+  ];
+/* 🔴🔴🔴 5.2Б-2А ЧАСТЬ — КОНЕЦ 🔴🔴🔴 */
+/* 🔴🔴🔴 5.2Б-2Б ЧАСТЬ — НАЧАЛО (БИБЛИОТЕКА МОДУЛЕЙ И ГЕНЕРАТОР УРОКОВ №11–1000) 🔴🔴🔴 */
+  const LESSON_MODULES = [
+    {
+      topic: "Атака на застрявшего в центре короля",
+      theoryFen: "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQK2R w KQkq - 0 5",
+      theoryText: "Соперник задерживается с рокировкой. Сделай короткую рокировку (O-O), чтобы ввести в бой ладью по центру!",
+      arrows: [{from:'e1',to:'g1'}], highlights: ['g1'], expected: "O-O",
+      pzFen: "r1bq1rk1/pppp1ppp/2n2n2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQ1RK1 w - - 2 6",
+      branches: [
+        { san: "Bg5", style: "attack", label: "⚔️ Связка коня f6 (Сg5) — давление на короля", reply: "Острый связывающий выпад!" },
+        { san: "Be3", style: "positional", label: "🏛️ Борьба за диагональ (Сe3)", reply: "Точный позиционный размен." },
+        { san: "h3", style: "defense", label: "🛡️ Профилактика (h3) от связки", reply: "Надежный профилактический ход." }
+      ],
+      sparFen: "r1bq1rk1/pppp1ppp/2n2n2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQ1RK1 w - - 2 6"
+    },
+    {
+      topic: "Захват открытой линии ладьей",
+      theoryFen: "3r2k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1",
+      theoryText: "Открытая вертикаль принадлежит тому, кто первым поставит на неё ладью или создаст угрозу вторжения. Вторгнись на 8-й ряд ходом Лd8+!",
+      arrows: [{from:'d1',to:'d8'}], highlights: ['d8'], expected: "Rd8+",
+      pzFen: "r4rk1/pp1b1ppp/2n1pn2/q2p4/3P4/2NBPN2/PP3PPP/R2Q1RK1 w - - 0 10",
+      branches: [
+        { san: "Ne5", style: "attack", label: "⚔️ Форпост в центре (Кe5) — захват ключевого пункта", reply: "Конь на e5 доминирует над всей доской!" },
+        { san: "Rc1", style: "positional", label: "🏛️ Ладья на полуоткрытую линию (Лc1)", reply: "Классическое развитие тяжелых фигур." },
+        { san: "a3", style: "defense", label: "🛡️ Контроль поля b4 (a3)", reply: "Полезное ограничение фигур соперника." }
+      ],
+      sparFen: "r4rk1/pp1b1ppp/2n1pn2/q2p4/3P4/2NBPN2/PP3PPP/R2Q1RK1 w - - 0 10"
+    },
+    {
+      topic: "Сицилианский миттельшпиль: игра на разных флангах",
+      theoryFen: "r1bqk2r/pp2ppbp/2np1np1/8/3NP3/2N1BP2/PPPQ2PP/R3KB1R w KQkq - 2 8",
+      theoryText: "В позициях с разносторонними рокировками побеждает тот, чья атака быстрее! Сделай длинную рокировку (O-O-O), подключая ладью к линии d.",
+      arrows: [{from:'e1',to:'c1'}], highlights: ['c1'], expected: "O-O-O",
+      pzFen: "r1bq1rk1/pp2ppbp/2np1np1/8/3NP3/2N1BP2/PPPQ2PP/2KR1B1R w - - 4 9",
+      branches: [
+        { san: "g4", style: "attack", label: "⚔️ Пешечный штурм (g4) — атака на короля g8", reply: "Вперед! Пешки g4-h4 вскроют укрытие черного короля." },
+        { san: "Bc4", style: "tactics", label: "⚡ Активный слон (Сc4) — контроль диагонали a2-g8", reply: "Отличная централизация слона." },
+        { san: "Kb1", style: "defense", label: "🛡️ Профилактика короля (Крb1) — уход с линии c", reply: "Гроссмейстерский профилактический ход!" }
+      ],
+      sparFen: "r1bq1rk1/pp2ppbp/2np1np1/8/3NP3/2N1BP2/PPPQ2PP/2KR1B1R w - - 4 9"
+    },
+    {
+      topic: "Ферзевый гамбит: давление на центр и меньшинство",
+      theoryFen: "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 0 4",
+      theoryText: "Ферзевый гамбит строится на прочном пешечном центре и давлении на пункт d5. Выведи чернопольного слона на g5, связывая коня f6!",
+      arrows: [{from:'c1',to:'g5'}], highlights: ['g5'], expected: "Bg5",
+      pzFen: "r1bq1rk1/pppn1ppp/4pn2/3p2B1/2PP4/2N1PN2/PP3PPP/R2QKB1R w KQ - 2 7",
+      branches: [
+        { san: "cxd5", style: "positional", label: "🏛️ Карлсбадская структура (cxd5) — игра на ферзевом фланге", reply: "Образцовый позиционный выбор!" },
+        { san: "Bd3", style: "attack", label: "⚔️ Прицел на h7 (Сd3) — подготовка атаки на короля", reply: "Агрессивная расстановка фигур." },
+        { san: "Rc1", style: "tactics", label: "⚡ Давление по линии c (Лc1)", reply: "Сильный развивающий ход." }
+      ],
+      sparFen: "r1bq1rk1/pppn1ppp/4pn2/3p2B1/2PP4/2N1PN2/PP3PPP/R2QKB1R w KQ - 2 7"
+    },
+    {
+      topic: "Ладейный эндшпиль: активность короля и ладьи",
+      theoryFen: "8/5pk1/6p1/8/4K3/8/5PPP/4R3 w - - 0 1",
+      theoryText: "В ладейном эндшпиле пассивная ладья обречена. Активизируй её на 7-ю горизонталь ходом Лe7!",
+      arrows: [{from:'e1',to:'e7'}], highlights: ['e7'], expected: "Re7",
+      pzFen: "4r1k1/5ppp/8/8/8/5P2/4R1PP/6K1 w - - 0 1",
+      branches: [
+        { san: "Rxe8+", style: "tactics", label: "⚡ Переход в выигранный пешечный эндшпиль (Лxe8+)", reply: "Точный расчет! После размена ладей твой король быстрее." },
+        { san: "Kf2", style: "positional", label: "🏛️ Централизация короля (Крf2)", reply: "В эндшпиле король — сильная боевая фигура!" },
+        { san: "g4", style: "defense", label: "🛡️ Фиксация фланга (g4)", reply: "Полезное пространство на королевском фланге." }
+      ],
+      sparFen: "4r1k1/5ppp/8/8/8/5P2/4R1PP/6K1 w - - 0 1"
+    }
   ];
 
   function getLessonMeta(id) {
@@ -790,35 +857,26 @@
     else if (id > 600 && id <= 850) { trainerId = "artur"; lvlName = "Стратегия"; }
     else if (id > 850) { trainerId = "mark"; lvlName = "Мастерство"; }
 
-    const topics = [
-      "Двойной удар и тактика", "Связка и рентген", "Использование открытых линий",
-      "Пешечная структура и слабые поля", "Атака на короля при разносторонних рокировках",
-      "Ладейный эндшпиль: принцип активности", "Профилактика и ограничение фигур соперника"
-    ];
-    const tName = topics.at(id % topics.length);
+    const mod = LESSON_MODULES.at(id % LESSON_MODULES.length);
+    const variantNum = Math.floor(id / LESSON_MODULES.length) + 1;
 
     return {
-      title: `Занятие №${id}: ${tName} (${lvlName})`,
+      title: `Занятие №${id}: ${mod.topic} • Вариант ${variantNum} (${lvlName})`,
       trainerId: trainerId,
       theory: [
-        { fen: "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQK2R w KQkq - 0 5", text: `Привет! На Занятии №${id} мы отрабатываем тему «${tName}». Сделай короткую рокировку (O-O), чтобы соединить ладьи и подготовить атаку.`, arrows: [{from:'e1',to:'g1'}], highlights: ['g1'], expected: "O-O" }
+        { fen: mod.theoryFen, text: `[${lvlName} • Урок №${id}] ${mod.theoryText}`, arrows: mod.arrows, highlights: mod.highlights, expected: mod.expected }
       ],
       puzzles: [
         {
-          fen: "r1bq1rk1/pppp1ppp/2n2n2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQ1RK1 w - - 2 6",
-          prompt: `Занятие №${id}. Какой план лучше всего соответствует твоему стилю в этой позиции?`,
-          branches: [
-            { san: "Bg5", style: "attack", label: "⚔️ Связка коня на f6 (Сg5) — давление на королевский фланг", reply: "Отличный активный выпад! Ты сковываешь фигуры соперника." },
-            { san: "Be3", style: "positional", label: "🏛️ Борьба за ключевую диагональ (Сe3)", reply: "Грамотное позиционное решение, нейтрализующее активного слона." },
-            { san: "h3", style: "defense", label: "🛡️ Профилактика (h3) — исключаем связку Сg4", reply: "Надежный профилактический ход в духе лучших защитников." }
-          ]
+          fen: mod.pzFen,
+          prompt: `Занятие №${id} (${mod.topic}). Выбери план в своем стиле:`,
+          branches: mod.branches
         }
       ],
-      sparring: { fen: "r1bq1rk1/pppp1ppp/2n2n2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQ1RK1 w - - 2 6", targetMoves: 6, goalText: `Закрепи тему «${tName}» в спарринге против наставника!` }
+      sparring: { fen: mod.sparFen, targetMoves: 6, goalText: `Закрепи тему «${mod.topic}» в спарринге против наставника!` }
     };
   }
-/* 🔴🔴🔴 5.2Б-2 ЧАСТЬ — КОНЕЦ 🔴🔴🔴 */
-
+/* 🔴🔴🔴 5.2Б-2Б ЧАСТЬ — КОНЕЦ 🔴🔴🔴 */
 
 
 

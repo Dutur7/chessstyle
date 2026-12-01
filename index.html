@@ -2046,159 +2046,105 @@ const DETAILED_LESSONS = {
 /* 🔴🔴🔴 6.2Б-2 ЧАСТЬ — КОНЕЦ 🔴🔴🔴 */
 
 
-/* 🔴🔴🔴 7 ЧАСТЬ — НАЧАЛО (ДВИЖОК УРОКОВ, ПОРТРЕТЫ И ОЗВУЧКА ТРЕНЕРОВ) 🔴🔴🔴 */
-  function setCoachMessage(text) {
-    document.getElementById('wsCoachText').innerText = text;
-    speakCoach(text, activeTrainer);
+/* 🔴🔴🔴 7 ЧАСТЬ — НАЧАЛО (ОТРИСОВКА ДОСКИ, СТРЕЛОК, ЗВУКА И КАЛИБРОВКА УРОВНЯ) 🔴🔴🔴 */
+  const CALIBRATION_TASKS = [
+    { fen: "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3", prompt: "Позиция 1 (База): Белые закончили вывод коня на f3. Сделай классический развивающий ход слоном на c4 или b5.", good: ["Bc4", "Bb5", "d4", "Nc3"] },
+    { fen: "r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4", prompt: "Позиция 2 (Тактика): Черные зевнули защиту пешки f7. Поставь мат в 1 ход!", good: ["Qxf7#"] },
+    { fen: "r2q1rk1/ppp2ppp/2n1bn2/3pp3/4P3/2PP1N2/PPB2PPP/RNBQ1RK1 w - - 0 8", prompt: "Позиция 3 (Позиция): Как белым укрепить центр или активизировать фигуры?", good: ["Re1", "Bg5", "exd5", "Nbd2", "Qe2"] }
+  ];
+
+  function playMoveSound(isCapture = false) {
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = isCapture ? 'triangle' : 'sine';
+      osc.frequency.setValueAtTime(isCapture ? 180 : 320, ctx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(80, ctx.currentTime + 0.09);
+      gain.gain.setValueAtTime(0.18, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.09);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.09);
+    } catch (e) {}
   }
 
-  function toggleSound() {
-    soundEnabled = !soundEnabled;
-    if (!soundEnabled && 'speechSynthesis' in window) window.speechSynthesis.cancel();
-    const btn = document.getElementById('btnSoundToggle');
-    if (btn) btn.innerText = soundEnabled ? '🔊 Звук ВКЛ' : '🔇 Звук ВЫКЛ';
-  }
+  function renderBoard(highlights = [], arrows = []) {
+    const boardEl = document.getElementById('chessBoard');
+    if (!boardEl) return;
+    boardEl.innerHTML = '';
 
-  function renderTrainersPlayGrid() {
-    const grid = document.getElementById('trainersPlayGrid');
-    grid.innerHTML = Object.values(TRAINERS).map(t => `
-      <div class="lesson-card" onclick="startFreeBotGame('${t.id}')">
-        <div>
-          <div style="display:flex; align-items:center; gap:12px; margin-bottom:10px;">
-            <div style="width:48px; height:48px; border-radius:50%; overflow:hidden; flex-shrink:0; border:2px solid ${t.color};">${TRAINER_AVATARS[t.id]}</div>
-            <div>
-              <div class="lesson-title" style="margin:0;">${t.name}</div>
-              <div class="lesson-num">Рейтинг бота: ${t.elo} Elo</div>
-            </div>
-          </div>
-          <p style="font-size:13px; color:#bababa; line-height:1.4;">${t.desc}</p>
-        </div>
-        <button class="btn-primary" style="width:100%; margin-top:14px; padding:8px;">Играть партию ⚔️</button>
-      </div>
-    `).join('');
-  }
+    const files = boardFlipped ? ['h','g','f','e','d','c','b','a'] : ['a','b','c','d','e','f','g','h'];
+    const ranks = boardFlipped ? ['1','2','3','4','5','6','7','8'] : ['8','7','6','5','4','3','2','1'];
+    const legalTargets = selectedSq ? game.moves({ square: selectedSq, verbose: true }).map(m => m.to) : [];
 
-  function startNextUnlockedLesson() { openLesson(user.unlockedId); }
-
-  function openLesson(id) {
-    wsMode = 'lesson';
-    const meta = getLessonMeta(id);
-    activeTrainer = TRAINERS[meta.trainerId];
-    activeLesson = getLessonContent(id, meta);
-    activeLesson.id = id;
-    lastMoveSquares = [];
-    document.getElementById('wsTitle').innerText = `Занятие №${id}: ${meta.title}`;
-    document.getElementById('phasePills').classList.remove('hidden');
-    setupCoachHeader(activeTrainer);
-    switchView('workspace');
-    startLessonPhase('theory');
-  }
-
-  function generateDynamicLesson(meta) {
-    return {
-      theory: [
-        { fen: "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1", text: `Добро пожаловать на занятие «${meta.title}»! Изучи ключевую идею позиции и сделай развивающий ход за черных (например, e5 или c5).`, highlights: ["e5", "c5", "d5"], arrows: [{ from: "e7", to: "e5", color: "#81b64c" }, { from: "c7", to: "c5", color: "#3b82f6" }], expected: null }
-      ],
-      puzzles: [
-        {
-          fen: "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
-          question: `Практика по теме «${meta.title}»: выбери продолжение под свой стиль игры!`,
-          branches: [
-            { san: "Bb5", style: "positional", points: 15, feedback: "Отличный стратегический выбор (+15)! Давление на центр и коня c6." },
-            { san: "Bc4", style: "attack", points: 15, feedback: "Острый атакующий выбор (+15)! Прицел на слабое поле f7." },
-            { san: "d4", style: "tactics", points: 15, feedback: "Динамичный вскрывающий удар (+15)! Немедленная борьба за инициативу." }
-          ]
+    let checkSq = null;
+    if (game.in_check()) {
+      const turnColor = game.turn();
+      for (const r of ranks) {
+        for (const f of files) {
+          const p = game.get(f + r);
+          if (p && p.type === 'k' && p.color === turnColor) checkSq = f + r;
         }
-      ],
-      sparring: { fen: "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3", color: "w", goal: `Удержи или увеличь перевес против ${TRAINERS[meta.trainerId].name} за 12 ходов!`, targetMoves: 12 }
+      }
+    }
+
+    ranks.forEach((r, rIdx) => {
+      files.forEach((f, fIdx) => {
+        const sq = f + r;
+        const isLight = ((files.indexOf(f) + ranks.indexOf(r)) % 2 === 0);
+        const sqDiv = document.createElement('div');
+        sqDiv.className = `square ${isLight ? 'light' : 'dark'}`;
+        if (lastMoveSquares.includes(sq)) sqDiv.classList.add('last-move');
+        if (selectedSq === sq) sqDiv.classList.add('selected');
+        if (highlights.includes(sq)) sqDiv.classList.add('highlight-hint');
+        if (checkSq === sq) sqDiv.classList.add('in-check');
+
+        if (fIdx === 0) sqDiv.innerHTML += `<span class="coord-rank">${r}</span>`;
+        if (rIdx === 7) sqDiv.innerHTML += `<span class="coord-file">${f}</span>`;
+
+        const piece = game.get(sq);
+        if (piece) {
+          const code = piece.color + piece.type.toUpperCase();
+          sqDiv.innerHTML += getPieceSvg(code);
+        }
+
+        if (legalTargets.includes(sq)) {
+          sqDiv.innerHTML += piece ? `<div class="capture-ring"></div>` : `<div class="legal-dot"></div>`;
+        }
+
+        sqDiv.onclick = () => onSquareClick(sq);
+        boardEl.appendChild(sqDiv);
+      });
+    });
+
+    drawBoardArrows(arrows);
+    if (typeof updateEvalBar === 'function') updateEvalBar();
+    if (typeof updateClocksUI === 'function') updateClocksUI();
+  }
+
+  function drawBoardArrows(arrows = []) {
+    const svg = document.getElementById('arrowLayer');
+    if (!svg) return;
+    let html = `<defs><marker id="arrowhead" markerWidth="4" markerHeight="4" refX="2.5" refY="2" orient="auto"><polygon points="0 0, 4 2, 0 4" fill="rgba(255, 170, 0, 0.85)"/></marker></defs>`;
+
+    const sqToCenter = (sq) => {
+      const fIdx = sq.charCodeAt(0) - 97;
+      const rIdx = 8 - parseInt(sq.charAt(1), 10);
+      const x = (boardFlipped ? (7 - fIdx) : fIdx) * 100 + 50;
+      const y = (boardFlipped ? (7 - rIdx) : rIdx) * 100 + 50;
+      return { x, y };
     };
-  }
 
-  function setupCoachHeader(t) {
-    const av = document.getElementById('wsCoachAvatar');
-    av.style.borderColor = t.color;
-    av.innerHTML = TRAINER_AVATARS[t.id];
-    document.getElementById('wsCoachName').innerText = t.name;
-    document.getElementById('wsCoachRole').innerText = t.role;
-  }
-
-  function startLessonPhase(phase) {
-    lessonPhase = phase;
-    stepIdx = 0;
-    lastMoveSquares = [];
-    ['pillTheory', 'pillPuzzles', 'pillSparring'].forEach(p => document.getElementById(p).classList.remove('active'));
-    if (phase === 'theory') { document.getElementById('pillTheory').classList.add('active'); loadTheoryStep(); }
-    if (phase === 'puzzles') { document.getElementById('pillPuzzles').classList.add('active'); loadPuzzleStep(); }
-    if (phase === 'sparring') { document.getElementById('pillSparring').classList.add('active'); startLessonSparring(); }
-  }
-
-  function loadTheoryStep() {
-    const step = activeLesson.theory.at(stepIdx);
-    game.load(step.fen);
-    playerColor = game.turn();
-    boardFlipped = (playerColor === 'b');
-    setCoachMessage(step.text);
-    document.getElementById('wsStatusBadge').innerText = `Теория: шаг ${stepIdx + 1} из ${activeLesson.theory.length}`;
-    document.getElementById('moveListBox').innerHTML = '<span style="color:#777">Демонстрационная доска...</span>';
-    renderBoard(step.highlights || [], step.arrows || []);
-
-    const ctrl = document.getElementById('wsControls');
-    if (!step.expected) {
-      ctrl.innerHTML = `
-        <button class="btn-primary" style="width:100%; margin-bottom:8px;" onclick="nextTheoryStep()">Понятно, дальше ▶</button>
-        <button class="btn-secondary" id="btnSoundToggle" style="width:100%" onclick="toggleSound()">${soundEnabled ? '🔊 Звук ВКЛ' : '🔇 Звук ВЫКЛ'}</button>`;
-    } else {
-      ctrl.innerHTML = `
-        <div style="font-size:13px; color:#81b64c; text-align:center; margin-bottom:8px;">👆 Нажми на фигуру и сделай ход на доске</div>
-        <button class="btn-secondary" id="btnSoundToggle" style="width:100%" onclick="toggleSound()">${soundEnabled ? '🔊 Звук ВКЛ' : '🔇 Звук ВЫКЛ'}</button>`;
-    }
-  }
-
-  function nextTheoryStep() {
-    stepIdx++;
-    if (stepIdx < activeLesson.theory.length) loadTheoryStep();
-    else startLessonPhase('puzzles');
-  }
-
-  function loadPuzzleStep() {
-    const pz = activeLesson.puzzles.at(stepIdx);
-    game.load(pz.fen);
-    playerColor = game.turn();
-    boardFlipped = (playerColor === 'b');
-    lastMoveSquares = [];
-    setCoachMessage(pz.question);
-    document.getElementById('wsStatusBadge').innerText = `Практика: задача ${stepIdx + 1} из ${activeLesson.puzzles.length}`;
-    renderBoard([], []);
-
-    const ctrl = document.getElementById('wsControls');
-    ctrl.innerHTML = `<div style="font-size:12px; color:#aaa; margin-bottom:6px;">Сделай ход на доске или выбери ветку плана:</div>` +
-      pz.branches.map((b, idx) => `<button class="branch-btn" onclick="choosePuzzleBranch(${idx})"><b>${b.san}</b> — ${b.style === 'attack' ? '⚔️ Атака' : b.style === 'positional' ? '🏛️ Позиция' : b.style === 'tactics' ? '⚡ Тактика' : '⚠️ Риск'}</button>`).join('');
-  }
-
-  function choosePuzzleBranch(idx) {
-    const pz = activeLesson.puzzles.at(stepIdx);
-    const br = pz.branches.at(idx);
-    const moved = game.move(br.san);
-    if (moved) { lastMoveSquares = [moved.from, moved.to]; playMoveSound(moved.captured); }
-    renderBoard([], []);
-    setCoachMessage(br.feedback);
-    if (br.style !== 'mistake') {
-      user.styles[br.style] = Math.min(100, user.styles[br.style] + br.points);
-      user.puzzlesSolved++;
-      saveUser(); updateAllUI();
-      document.getElementById('wsControls').innerHTML = `<button class="btn-primary" style="width:100%" onclick="nextPuzzleStep()">Следующая задача ▶</button>`;
-    } else {
-      setTimeout(() => { game.undo(); lastMoveSquares = []; renderBoard([], []); }, 900);
-    }
-  }
-
-  function nextPuzzleStep() {
-    stepIdx++;
-    if (stepIdx < activeLesson.puzzles.length) loadPuzzleStep();
-    else startLessonPhase('sparring');
+    arrows.forEach(a => {
+      const p1 = sqToCenter(a.from);
+      const p2 = sqToCenter(a.to);
+      html += `<line x1="${p1.x}" y1="${p1.y}" x2="${p2.x}" y2="${p2.y}" stroke="rgba(255, 170, 0, 0.85)" stroke-width="14" stroke-linecap="round" marker-end="url(#arrowhead)"/>`;
+    });
+    svg.innerHTML = html;
   }
 /* 🔴🔴🔴 7 ЧАСТЬ — КОНЕЦ 🔴🔴🔴 */
-
 
 
 /* 🔴🔴🔴 8А ЧАСТЬ — НАЧАЛО (УРОКИ, СВОБОДНАЯ ИГРА С ТРЕНЕРАМИ И КАЛИБРОВКА) 🔴🔴🔴 */

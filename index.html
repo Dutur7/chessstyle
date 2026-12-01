@@ -45,97 +45,79 @@
 /* 🔴🔴🔴 1 ЧАСТЬ — КОНЕЦ 🔴🔴🔴 -->
 
 
-/* 🔴🔴🔴 2 ЧАСТЬ — НАЧАЛО (СТИЛИ ДОСКИ, КООРДИНАТ, ФИГУР, EVAL BAR И ПАНЕЛИ ТРЕНЕРА) 🔴🔴🔴 */
-    /* ЭКРАН УРОКА И ИГРЫ (ДОСКА + ШКАЛА ОЦЕНКИ + ТРЕНЕР) */
-    .lesson-workspace { display: grid; grid-template-columns: 554px 1fr; gap: 24px; align-items: start; }
+<!-- 🔴🔴🔴 2 ЧАСТЬ — НАЧАЛО (СТИЛИ ДАШБОРДА, СЕТКИ УРОКОВ, ДОСКИ И ПАНЕЛИ ТРЕНЕРА) 🔴🔴🔴 -->
+    /* ДАШБОРД И КАРТОЧКИ УРОКОВ */
+    .dashboard-header { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; margin-bottom: 24px; }
+    .style-bars { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+    .bar-item label { font-size: 12px; color: var(--text-muted); display: flex; justify-content: space-between; margin-bottom: 4px; }
+    .bar-track { height: 8px; background: #1c1a18; border-radius: 4px; overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--green-btn); transition: width 0.4s; }
+
+    .level-tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+    .level-tab { background: var(--bg-panel); border: 1px solid #3d3a36; color: var(--text-muted); padding: 10px 16px; border-radius: 8px; cursor: pointer; font-weight: 700; font-size: 13px; }
+    .level-tab.active { background: var(--green-btn); color: #fff; border-color: var(--green-btn); }
+
+    .lessons-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; max-height: 540px; overflow-y: auto; padding-right: 6px; }
+    .lesson-card { background: var(--bg-panel); border: 1px solid #3d3a36; border-radius: 8px; padding: 14px; cursor: pointer; transition: 0.15s; display: flex; flex-direction: column; justify-content: space-between; }
+    .lesson-card:hover:not(.locked) { border-color: var(--green-btn); transform: translateY(-2px); }
+    .lesson-card.locked { opacity: 0.5; cursor: not-allowed; }
+    .lesson-card.completed { border-left: 4px solid var(--green-btn); }
+    .lesson-num { font-size: 11px; color: var(--green-btn); font-weight: 800; text-transform: uppercase; }
+    .lesson-title { font-size: 14px; font-weight: 700; margin: 6px 0; line-height: 1.3; }
+    .lesson-meta { font-size: 11px; color: var(--text-muted); display: flex; justify-content: space-between; }
+
+    /* РАБОЧАЯ ЗОНА ДОСКИ И ТРЕНЕРА */
+    .lesson-workspace { display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: start; }
     .board-container-flex { display: flex; gap: 10px; align-items: stretch; }
-    .eval-bar {
-      width: 24px; height: 520px; background: #1e1c1a; border-radius: 4px;
-      overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end;
-      border: 1px solid #45423d; position: relative;
-    }
+    .eval-bar { width: 28px; background: #1a1917; border-radius: 6px; border: 1px solid #45423d; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; position: relative; }
     .eval-white { background: #ffffff; width: 100%; height: 50%; transition: height 0.4s ease; }
-    .eval-score-label {
-      position: absolute; top: 6px; left: 0; right: 0; text-align: center;
-      font-size: 10px; font-weight: 800; color: #bababa; z-index: 2;
-    }
+    .eval-score-label { position: absolute; top: 6px; left: 0; right: 0; text-align: center; font-size: 10px; font-weight: 800; color: #81b64c; z-index: 2; }
 
-    .board-wrapper { position: relative; width: 520px; height: 520px; border-radius: 6px; overflow: hidden; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+    .board-wrapper { position: relative; width: 520px; height: 520px; border-radius: 6px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.6); }
     .chess-board { display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr); width: 100%; height: 100%; }
-    .square {
-      display: flex; align-items: center; justify-content: center;
-      cursor: pointer; user-select: none; position: relative;
-    }
-    .square.light { background: var(--board-light); color: var(--board-dark); }
-    .square.dark { background: var(--board-dark); color: var(--board-light); }
-    .square.selected { background: rgba(255, 255, 51, 0.65) !important; }
-    .square.last-move { background: rgba(245, 246, 130, 0.48) !important; }
-    .square.highlight::after {
-      content: ""; position: absolute; inset: 0; background: rgba(235, 97, 80, 0.55); pointer-events: none;
-    }
-    .square.legal-dot::before {
-      content: ""; width: 18px; height: 18px; border-radius: 50%; background: rgba(0, 0, 0, 0.22); position: absolute; z-index: 3; pointer-events: none;
-    }
-    .square.legal-capture::before {
-      content: ""; width: 54px; height: 54px; border-radius: 50%; border: 5px solid rgba(0, 0, 0, 0.22); position: absolute; z-index: 3; pointer-events: none;
-    }
+    .sq { position: relative; display: flex; align-items: center; justify-content: center; cursor: pointer; user-select: none; }
+    .sq.light { background: var(--board-light); }
+    .sq.dark { background: var(--board-dark); }
+    .sq.selected { background: rgba(246, 246, 105, 0.75) !important; }
+    .sq.last-move { background: rgba(205, 210, 106, 0.55) !important; }
+    .sq.highlight-target { box-shadow: inset 0 0 0 4px rgba(129, 182, 76, 0.95); }
+    .sq-dot { width: 16px; height: 16px; background: rgba(0,0,0,0.22); border-radius: 50%; pointer-events: none; }
+    .sq-coord { position: absolute; font-size: 10px; font-weight: 700; pointer-events: none; }
+    .coord-rank { top: 2px; left: 3px; }
+    .coord-file { bottom: 1px; right: 3px; }
+    .sq.light .sq-coord { color: var(--board-dark); }
+    .sq.dark .sq-coord { color: var(--board-light); }
+    .piece-svg { width: 84%; height: 84%; pointer-events: none; transition: transform 0.1s; }
 
-    /* БУКВЫ И ЦИФРЫ НА КЛЕТКАХ КАК НА CHESS.COM */
-    .coord-rank {
-      position: absolute; top: 3px; left: 4px; font-size: 11px; font-weight: 800; line-height: 1; pointer-events: none;
-    }
-    .coord-file {
-      position: absolute; bottom: 2px; right: 4px; font-size: 11px; font-weight: 800; line-height: 1; pointer-events: none;
-    }
+    /* СЛОЙ СТРЕЛОК */
+    .arrow-layer { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 10; }
 
-    .piece-svg { width: 84%; height: 84%; z-index: 2; pointer-events: none; filter: drop-shadow(0 2px 2px rgba(0,0,0,0.35)); }
-    .arrow-layer { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
-
-    /* ПАНЕЛЬ ТРЕНЕРА И НОТАЦИЯ СПРАВА */
+    /* ПАНЕЛЬ ТРЕНЕРА СПРАВА */
     .coach-panel { background: var(--bg-panel); border-radius: 10px; padding: 20px; border: 1px solid #3d3a36; min-height: 520px; display: flex; flex-direction: column; }
+    .coach-header { display: flex; align-items: center; gap: 14px; border-bottom: 1px solid #45423d; padding-bottom: 14px; margin-bottom: 14px; }
+    .coach-avatar { width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; border: 2px solid rgba(255,255,255,0.2); }
+    .coach-bubble { background: #262421; border-left: 4px solid var(--green-btn); padding: 14px; border-radius: 6px; font-size: 14px; line-height: 1.5; margin-bottom: 14px; }
     .phase-pills { display: flex; gap: 6px; margin-bottom: 14px; }
-    .phase-pill { flex: 1; text-align: center; padding: 8px; border-radius: 6px; font-size: 12px; font-weight: 700; background: #1f1d1b; color: #888; }
-    .phase-pill.active { background: var(--green-main); color: #fff; }
-    .coach-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
-    .coach-avatar { width: 54px; height: 54px; border-radius: 50%; overflow: hidden; display: flex; align-items: center; justify-content: center; border: 2px solid #524e49; flex-shrink: 0; }
-    .coach-bubble {
-      background: #fff; color: #222; padding: 14px 16px; border-radius: 10px; font-size: 15px; line-height: 1.45;
-      margin-bottom: 12px; font-weight: 500; position: relative;
-    }
+    .phase-pill { flex: 1; text-align: center; padding: 6px; border-radius: 6px; font-size: 12px; font-weight: 700; background: #262421; color: var(--text-muted); }
+    .phase-pill.active { background: var(--green-btn); color: #fff; }
+    .branch-btn { width: 100%; text-align: left; background: #262421; border: 1px solid #45423d; color: #fff; padding: 12px; border-radius: 8px; margin-bottom: 8px; cursor: pointer; transition: 0.15s; }
+    .branch-btn:hover { border-color: var(--green-btn); background: #33302c; }
+    .move-list-box { background: #1f1d1b; border-radius: 6px; padding: 10px; font-size: 13px; max-height: 120px; overflow-y: auto; margin-bottom: 12px; display: flex; flex-wrap: wrap; gap: 6px; }
+    .move-badge { background: #302e2b; padding: 3px 7px; border-radius: 4px; }
+    .badge-great { color: #38bdf8; font-weight: 800; }
+    .badge-good { color: #81b64c; font-weight: 800; }
 
-    .move-list-box {
-      background: #1f1d1b; border-radius: 6px; padding: 10px; height: 105px;
-      overflow-y: auto; font-size: 13px; color: #ccc; margin-bottom: 12px;
-      border: 1px solid #3d3a36; display: flex; flex-wrap: wrap; gap: 6px; align-content: flex-start;
-    }
-    .move-badge { padding: 2px 6px; border-radius: 4px; background: #2c2926; }
-    .badge-brilliant { color: #1baca6; font-weight: 800; }
-    .badge-great { color: #5c8bb0; font-weight: 800; }
-    .badge-good { color: #81b64c; }
-    .badge-mistake { color: #e58f2a; }
-    .badge-blunder { color: #ca3431; font-weight: 800; }
-
-    .branch-btn {
-      width: 100%; text-align: left; background: var(--bg-card); border: 1px solid #524e49; color: #fff;
-      padding: 12px 14px; border-radius: 8px; margin-bottom: 8px; cursor: pointer; font-size: 14px; transition: 0.15s;
-    }
-    .branch-btn:hover { border-color: var(--green-main); background: var(--bg-hover); }
-
-    /* МОДАЛКА АВТОРИЗАЦИИ */
-    .modal-overlay {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.85); display: flex; align-items: center; justify-content: center; z-index: 100;
-    }
-    .modal-box { background: var(--bg-panel); padding: 28px; border-radius: 12px; width: 420px; max-width: 92%; border: 1px solid #4a4742; }
-    .input-field {
-      width: 100%; padding: 12px; border-radius: 6px; border: 1px solid #524e49;
-      background: #1f1d1b; color: #fff; font-size: 15px; margin: 10px 0;
-    }
-    .style-select-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px; }
-    .style-option { background: #1f1d1b; border: 2px solid #3d3a36; padding: 10px; border-radius: 8px; cursor: pointer; text-align: left; color: #fff; }
-    .style-option.selected { border-color: var(--green-main); background: rgba(129,182,76,0.15); }
+    /* МОДАЛЬНЫЕ ОКНА И ПРОФИЛЬ */
+    .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.82); display: flex; align-items: center; justify-content: center; z-index: 100; }
+    .modal-box { background: var(--bg-panel); padding: 28px; border-radius: 12px; width: 460px; max-width: 92%; border: 1px solid #4a4742; }
+    .input-field { width: 100%; padding: 11px 14px; background: #1f1d1b; border: 1px solid #45423d; color: #fff; border-radius: 8px; font-size: 15px; margin: 10px 0 14px; }
+    .style-select-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+    .style-option { background: #262421; border: 2px solid #3d3a36; padding: 12px; border-radius: 8px; cursor: pointer; text-align: left; color: #fff; }
+    .style-option.selected { border-color: var(--green-btn); background: #2c3524; }
   </style>
 </head>
 <!-- 🔴🔴🔴 2 ЧАСТЬ — КОНЕЦ 🔴🔴🔴 -->
+
 
 <!-- 🔴🔴🔴 3 ЧАСТЬ — НАЧАЛО (HTML-РАЗМЕТКА: ВХОД, МЕНЮ С ВКЛАДКОЙ ДРУЗЬЯ И КАРТА 1000 УРОКОВ) 🔴🔴🔴 -->
 <body>

@@ -2094,6 +2094,7 @@ const DETAILED_LESSONS = {
   }
 /* 🔴🔴🔴 7 ЧАСТЬ — КОНЕЦ 🔴🔴🔴 */
 
+
 /* 🔴🔴🔴 8А ЧАСТЬ — НАЧАЛО (УРОКИ, СВОБОДНАЯ ИГРА С ТРЕНЕРАМИ И КАЛИБРОВКА) 🔴🔴🔴 */
   let clockWhiteSec = 0, clockBlackSec = 0, clockIncrement = 0, clockInterval = null, clocksEnabled = false;
   let arenaOpponentObj = null;
@@ -2463,6 +2464,8 @@ const DETAILED_LESSONS = {
 /* 🔴🔴🔴 8Б-1 ЧАСТЬ — КОНЕЦ 🔴🔴🔴 */
 
 /* 🔴🔴🔴 8Б-2 ЧАСТЬ — НАЧАЛО (ОНЛАЙН-АРЕНА С КАЛИБРОВКОЙ И ТАКТИЧЕСКИЙ ШТУРМ) 🔴🔴🔴 */
+  let rushStarted = false;
+
   function findOnlineArenaOpponent() {
     const btn = document.getElementById('btnFindOnlineMatch');
     const st = document.getElementById('arenaSearchStatus');
@@ -2524,7 +2527,7 @@ const DETAILED_LESSONS = {
       document.getElementById('wsCoachName').innerText = `${arenaOpponentObj.name} ${arenaOpponentObj.flag}`;
       document.getElementById('wsCoachRole').innerText = `Соперник в сети • Рейтинг ${oppElo} Elo`;
 
-      setCoachMessage(`Соперник найден! Вы играете ${playerColor === 'w' ? 'Белыми' : 'Черными'}. Удачи в рейтинговой партии!`);
+      setCoachMessage(`Соперник найден! Вы играете ${playerColor === 'w' ? 'Белыми' : 'Черными'}. Часы пойдут после 1-го хода белых.`);
       document.getElementById('moveListBox').innerHTML = '';
       document.getElementById('wsControls').innerHTML = `
         <div style="display:flex; gap:8px;">
@@ -2546,6 +2549,7 @@ const DETAILED_LESSONS = {
     rushScore = 0;
     rushStrikes = 0;
     rushTimeLeft = 180;
+    rushStarted = false;
 
     document.getElementById('wsTitle').innerText = "⚡ Тактический штурм (3 минуты / до 3 ошибок)";
     document.getElementById('phasePills').classList.add('hidden');
@@ -2560,6 +2564,8 @@ const DETAILED_LESSONS = {
     loadNextRushPuzzle();
 
     rushTimer = setInterval(() => {
+      // Отсчёт в Штурме начинается только после первого хода игрока!
+      if (!rushStarted && rushScore === 0 && rushStrikes === 0) return;
       rushTimeLeft--;
       document.getElementById('wsStatusBadge').innerText = `⏱️ ${formatTimeSec(rushTimeLeft)} | ✅ Решено: ${rushScore} | ❌ Ошибок: ${rushStrikes}/3`;
       if (rushTimeLeft <= 0) finishPuzzleRush("Время вышло!");

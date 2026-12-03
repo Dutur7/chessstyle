@@ -897,7 +897,7 @@ const DETAILED_LESSONS = {
 
 
 
-/* 🔴🔴🔴 6.1А ЧАСТЬ — НАЧАЛО (ГЕОМЕТРИЯ ХОДОВ ВСЕХ ФИГУР И ПРОВЕРКА ШАХОВ) 🔴🔴🔴 */
+/* 🔴🔴🔴 6.1А ЧАСТЬ — НАЧАЛО (ШАХМАТНЫЙ ДВИЖОК, ПРАВИЛА, ШАХИ И МАТЫ) 🔴🔴🔴 */
   window.Chess = function(fen) {
     let grid = {}, turnColor = 'w', history = [];
     const initFen = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
@@ -910,7 +910,7 @@ const DETAILED_LESSONS = {
       for (let r = 0; r < 8; r++) {
         let fileIdx = 0;
         for (const ch of rows.at(r)) {
-          if (ch >= '1' && ch <= '8') fileIdx += parseInt(ch);
+          if (ch >= '1' && ch <= '8') fileIdx += parseInt(ch, 10);
           else {
             const sq = 'abcdefgh'.charAt(fileIdx) + (8 - r);
             grid[sq] = { color: ch === ch.toUpperCase() ? 'w' : 'b', type: ch.toLowerCase() };
@@ -920,283 +920,313 @@ const DETAILED_LESSONS = {
       }
     }
 
-    function sqToRC(sq) { return { r: 8 - parseInt(sq.charAt(1)), c: sq.charCodeAt(0) - 97 }; }
-    function rcToSq(r, c) { return (r < 0 || r > 7 || c < 0 || c > 7) ? null : 'abcdefgh'.charAt(c) + (8 - r); }
-
-    const KNIGHT_DIRS = [
-      { dr: -2, dc: -1 }, { dr: -2, dc: 1 }, { dr: -1, dc: -2 }, { dr: -1, dc: 2 },
-      { dr: 1, dc: -2 }, { dr: 1, dc: 2 }, { dr: 2, dc: -1 }, { dr: 2, dc: 1 }
-    ];
-    const KING_DIRS = [
-      { dr: -1, dc: -1 }, { dr: -1, dc: 0 }, { dr: -1, dc: 1 }, { dr: 0, dc: -1 },
-      { dr: 0, dc: 1 }, { dr: 1, dc: -1 }, { dr: 1, dc: 0 }, { dr: 1, dc: 1 }
-    ];
-    const ORTHO_DIRS = [{ dr: -1, dc: 0 }, { dr: 1, dc: 0 }, { dr: 0, dc: -1 }, { dr: 0, dc: 1 }];
-    const DIAG_DIRS = [{ dr: -1, dc: -1 }, { dr: -1, dc: 1 }, { dr: 1, dc: -1 }, { dr: 1, dc: 1 }];
-
-    function getRawMoves(state, from) {
-      const p = state[from];
-      if (!p) return [];
-      const { r, c } = sqToRC(from);
-      const res = [];
-      const addMove = (tr, tc, specialSan) => {
-        const to = rcToSq(tr, tc);
-        if (!to) return false;
-        const target = state[to];
-        if (target && target.color === p.color) return false;
-        const prefix = p.type === 'p' ? (target ? from.charAt(0) : '') : p.type.toUpperCase();
-        const san = specialSan || (prefix + (target ? 'x' : '') + to);
-        res.push({ from, to, san, captured: !!target });
-        return !target;
-      };
-
-      if (p.type === 'p') {
-        const dir = p.color === 'w' ? -1 : 1;
-        const startRow = p.color === 'w' ? 6 : 1;
-        const oneStep = rcToSq(r + dir, c);
-        if (oneStep && !state[oneStep]) {
-          addMove(r + dir, c);
-          const twoStep = rcToSq(r + dir * 2, c);
-          if (r === startRow && twoStep && !state[twoStep]) addMove(r + dir * 2, c);
+    function getFen() {
+      let rows = [];
+      for (let r = 8; r >= 1; r--) {
+        let rowStr = "", empty = 0;
+        for (let f = 0; f < 8; f++) {
+          const sq = 'abcdefgh'.charAt(f) + r;
+          const p = grid[sq];
+          if (!p) empty++;
+          else {
+            if (empty > 0) { rowStr += empty; empty = 0; }
+            rowStr += p.color === 'w' ? p.type.toUpperCase() : p.type;
+          }
         }
-        [-1, 1].forEach(dc => {
-          const capSq = rcToSq(r + dir, c + dc);
-          if (capSq && state[capSq] && state[capSq].color !== p.color) addMove(r + dir, c + dc);
-        });
+        if (empty > 0) rowStr += empty;
+        rows.push(rowStr);
       }
-
-      if (p.type === 'n') KNIGHT_DIRS.forEach(d => addMove(r + d.dr, c + d.dc));
-
-      if (p.type === 'k') {
-        KING_DIRS.forEach(d => addMove(r + d.dr, c + d.dc));
-        if (c === 4 && (r === 7 || r === 0)) {
-          if (!state[rcToSq(r, 5)] && !state[rcToSq(r, 6)] && state[rcToSq(r, 7)]?.type === 'r' && state[rcToSq(r, 7)]?.color === p.color) addMove(r, 6, 'O-O');
-          if (!state[rcToSq(r, 3)] && !state[rcToSq(r, 2)] && !state[rcToSq(r, 1)] && state[rcToSq(r, 0)]?.type === 'r' && state[rcToSq(r, 0)]?.color === p.color) addMove(r, 2, 'O-O-O');
-        }
-      }
-
-      const slideDirs = [];
-      if (p.type === 'r' || p.type === 'q') ORTHO_DIRS.forEach(d => slideDirs.push(d));
-      if (p.type === 'b' || p.type === 'q') DIAG_DIRS.forEach(d => slideDirs.push(d));
-      slideDirs.forEach(d => {
-        for (let step = 1; step < 8; step++) {
-          if (!addMove(r + d.dr * step, c + d.dc * step)) break;
-        }
-      });
-
-      return res;
+      return `${rows.join('/')} ${turnColor} KQkq - 0 1`;
     }
 
-    function isSquareAttacked(state, sq, byColor) {
-      const { r, c } = sqToRC(sq);
-      const pawnDir = byColor === 'w' ? 1 : -1;
-      for (const dc of [-1, 1]) {
-        const pSq = rcToSq(r + pawnDir, c + dc);
-        if (pSq && state[pSq]?.color === byColor && state[pSq]?.type === 'p') return true;
-      }
-      for (const d of KNIGHT_DIRS) {
-        const nSq = rcToSq(r + d.dr, c + d.dc);
-        if (nSq && state[nSq]?.color === byColor && state[nSq]?.type === 'n') return true;
-      }
-      for (const d of KING_DIRS) {
-        const kSq = rcToSq(r + d.dr, c + d.dc);
-        if (kSq && state[kSq]?.color === byColor && state[kSq]?.type === 'k') return true;
-      }
-      for (const d of ORTHO_DIRS) {
-        for (let step = 1; step < 8; step++) {
-          const tSq = rcToSq(r + d.dr * step, c + d.dc * step);
-          if (!tSq) break;
-          if (state[tSq]) {
-            if (state[tSq].color === byColor && (state[tSq].type === 'r' || state[tSq].type === 'q')) return true;
-            break;
+    function sqToCoords(sq) {
+      return { f: sq.charCodeAt(0) - 97, r: parseInt(sq.charAt(1), 10) - 1 };
+    }
+    function coordsToSq(f, r) {
+      if (f < 0 || f > 7 || r < 0 || r > 7) return null;
+      return 'abcdefgh'.charAt(f) + (r + 1);
+    }
+
+    function getPseudoMoves(color) {
+      const moves = [];
+      for (const [sq, p] of Object.entries(grid)) {
+        if (p.color !== color) continue;
+        const { f, r } = sqToCoords(sq);
+        const dir = color === 'w' ? 1 : -1;
+
+        if (p.type === 'p') {
+          const f1 = coordsToSq(f, r + dir);
+          if (f1 && !grid[f1]) {
+            moves.push({ from: sq, to: f1, piece: 'p', color });
+            const startRank = color === 'w' ? 1 : 6;
+            const f2 = coordsToSq(f, r + 2 * dir);
+            if (r === startRank && f2 && !grid[f2]) {
+              moves.push({ from: sq, to: f2, piece: 'p', color });
+            }
+          }
+          for (const df of [-1, 1]) {
+            const capSq = coordsToSq(f + df, r + dir);
+            if (capSq && grid[capSq] && grid[capSq].color !== color) {
+              moves.push({ from: sq, to: capSq, piece: 'p', color, captured: grid[capSq].type });
+            }
+          }
+        } else if (p.type === 'n') {
+          for (const [df, dr] of [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]]) {
+            const to = coordsToSq(f + df, r + dr);
+            if (to && (!grid[to] || grid[to].color !== color)) {
+              moves.push({ from: sq, to, piece: 'n', color, captured: grid[to]?.type });
+            }
+          }
+        } else if (p.type === 'k') {
+          for (let df = -1; df <= 1; df++) {
+            for (let dr = -1; dr <= 1; dr++) {
+              if (!df && !dr) continue;
+              const to = coordsToSq(f + df, r + dr);
+              if (to && (!grid[to] || grid[to].color !== color)) {
+                moves.push({ from: sq, to, piece: 'k', color, captured: grid[to]?.type });
+              }
+            }
+          }
+          const homeRank = color === 'w' ? '1' : '8';
+          if (sq === 'e' + homeRank) {
+            if (!grid['f' + homeRank] && !grid['g' + homeRank] && grid['h' + homeRank]?.type === 'r' && grid['h' + homeRank]?.color === color) {
+              moves.push({ from: sq, to: 'g' + homeRank, piece: 'k', color, castle: 'K' });
+            }
+            if (!grid['d' + homeRank] && !grid['c' + homeRank] && !grid['b' + homeRank] && grid['a' + homeRank]?.type === 'r' && grid['a' + homeRank]?.color === color) {
+              moves.push({ from: sq, to: 'c' + homeRank, piece: 'k', color, castle: 'Q' });
+            }
+          }
+        } else {
+          const dirs = [];
+          if (p.type === 'r' || p.type === 'q') dirs.push([1,0],[-1,0],[0,1],[0,-1]);
+          if (p.type === 'b' || p.type === 'q') dirs.push([1,1],[1,-1],[-1,1],[-1,-1]);
+          for (const [df, dr] of dirs) {
+            let cf = f + df, cr = r + dr;
+            while (true) {
+              const to = coordsToSq(cf, cr);
+              if (!to) break;
+              if (!grid[to]) moves.push({ from: sq, to, piece: p.type, color });
+              else {
+                if (grid[to].color !== color) moves.push({ from: sq, to, piece: p.type, color, captured: grid[to].type });
+                break;
+              }
+              cf += df; cr += dr;
+            }
           }
         }
       }
-      for (const d of DIAG_DIRS) {
-        for (let step = 1; step < 8; step++) {
-          const tSq = rcToSq(r + d.dr * step, c + d.dc * step);
-          if (!tSq) break;
-          if (state[tSq]) {
-            if (state[tSq].color === byColor && (state[tSq].type === 'b' || state[tSq].type === 'q')) return true;
-            break;
-          }
-        }
-      }
-      return false;
+      return moves;
     }
-/* 🔴🔴🔴 6.1А ЧАСТЬ — КОНЕЦ 🔴🔴🔴 */
-/* 🔴🔴🔴 6.1Б ЧАСТЬ — НАЧАЛО (ПРЕВРАЩЕНИЕ ПЕШКИ, ЖИВЫЕ НЕЙРОННЫЕ ГОЛОСА И ПЕРЕМЕННЫЕ) 🔴🔴🔴 */
-    function isKingInCheck(state, kingColor) {
-      const kingSq = Object.keys(state).find(k => state[k].color === kingColor && state[k].type === 'k');
+
+    function isKingAttacked(color) {
+      let kingSq = null;
+      for (const [sq, p] of Object.entries(grid)) {
+        if (p.color === color && p.type === 'k') { kingSq = sq; break; }
+      }
       if (!kingSq) return true;
-      const enemyColor = kingColor === 'w' ? 'b' : 'w';
-      return isSquareAttacked(state, kingSq, enemyColor);
+      const opp = color === 'w' ? 'b' : 'w';
+      return getPseudoMoves(opp).some(m => m.to === kingSq);
     }
 
-    function getLegalMovesForSquare(from) {
-      const p = grid[from];
-      if (!p || p.color !== turnColor) return [];
-      const raw = getRawMoves(grid, from);
-      const enemyColor = turnColor === 'w' ? 'b' : 'w';
+    function applyRawMove(m, promoType = 'q') {
+      const snap = { grid: JSON.parse(JSON.stringify(grid)), turnColor };
+      const moving = { ...grid[m.from] };
+      delete grid[m.from];
+      if (moving.type === 'p' && (m.to.endsWith('8') || m.to.endsWith('1'))) {
+        moving.type = promoType || 'q';
+      }
+      grid[m.to] = moving;
+      if (m.castle === 'K') {
+        const rk = m.color === 'w' ? '1' : '8';
+        grid['f' + rk] = grid['h' + rk]; delete grid['h' + rk];
+      } else if (m.castle === 'Q') {
+        const rk = m.color === 'w' ? '1' : '8';
+        grid['d' + rk] = grid['a' + rk]; delete grid['a' + rk];
+      }
+      turnColor = turnColor === 'w' ? 'b' : 'w';
+      return snap;
+    }
 
-      return raw.filter(m => {
-        if (m.san === 'O-O' || m.san === 'O-O-O') {
-          if (isKingInCheck(grid, turnColor)) return false;
-          const midFile = m.san === 'O-O' ? 'f' : 'd';
-          if (isSquareAttacked(grid, midFile + from.charAt(1), enemyColor)) return false;
+    function generateLegalMoves(filterSq = null) {
+      const pseudo = getPseudoMoves(turnColor);
+      const legal = [];
+      for (const m of pseudo) {
+        if (filterSq && m.from !== filterSq) continue;
+        if (m.castle) {
+          if (isKingAttacked(turnColor)) continue;
+          const rk = turnColor === 'w' ? '1' : '8';
+          const midSq = (m.castle === 'K' ? 'f' : 'd') + rk;
+          const snapMid = applyRawMove({ from: m.from, to: midSq, color: turnColor });
+          const midCheck = isKingAttacked(snapMid.turnColor);
+          grid = snapMid.grid; turnColor = snapMid.turnColor;
+          if (midCheck) continue;
         }
-        const sim = JSON.parse(JSON.stringify(grid));
-        const movingPiece = sim[m.from];
-        delete sim[m.from];
-        sim[m.to] = movingPiece;
-        return !isKingInCheck(sim, turnColor);
-      });
+        const snap = applyRawMove(m);
+        const bad = isKingAttacked(snap.turnColor);
+        grid = snap.grid; turnColor = snap.turnColor;
+        if (!bad) {
+          let san = "";
+          if (m.castle === 'K') san = "O-O";
+          else if (m.castle === 'Q') san = "O-O-O";
+          else {
+            const pLetter = m.piece === 'p' ? '' : m.piece.toUpperCase();
+            const capStr = m.captured ? (m.piece === 'p' ? m.from.charAt(0) + 'x' : 'x') : '';
+            const promoStr = (m.piece === 'p' && (m.to.endsWith('8') || m.to.endsWith('1'))) ? '=Q' : '';
+            san = pLetter + capStr + m.to + promoStr;
+          }
+          legal.push({ ...m, san });
+        }
+      }
+      return legal;
     }
 
-    function getAllLegalMoves() {
-      let all = [];
-      Object.keys(grid).forEach(sq => { all = all.concat(getLegalMovesForSquare(sq)); });
-      return all;
-    }
+    loadFen(fen);
 
-    loadFen(fen || initFen);
     return {
-      load: (f) => { loadFen(f); history = []; return true; },
-      reset: () => { loadFen(initFen); history = []; },
+      load: (f) => { history = []; loadFen(f); },
+      reset: () => { history = []; loadFen(initFen); },
+      fen: () => getFen(),
       turn: () => turnColor,
       get: (sq) => grid[sq] || null,
       board: () => {
         const b = [];
-        for (let r = 0; r < 8; r++) {
+        for (let r = 8; r >= 1; r--) {
           const row = [];
-          for (let f = 0; f < 8; f++) row.push(grid['abcdefgh'.charAt(f) + (8 - r)] || null);
+          for (let f = 0; f < 8; f++) row.push(grid['abcdefgh'.charAt(f) + r] || null);
           b.push(row);
         }
         return b;
       },
-      moves: (opts) => (opts && opts.square) ? getLegalMovesForSquare(opts.square) : getAllLegalMoves(),
-      move: (m) => {
-        const all = getAllLegalMoves();
-        let chosen = null;
-        if (typeof m === 'string') {
-          const clean = m.replace(/[+#]/g, '');
-          chosen = all.find(x => x.san.replace(/[+#]/g, '') === clean);
-        } else {
-          chosen = all.find(x => x.from === m.from && x.to === m.to);
+      moves: (opts = {}) => {
+        const list = generateLegalMoves(opts.square || null);
+        return opts.verbose ? list : list.map(m => m.san);
+      },
+      move: (arg) => {
+        const list = generateLegalMoves();
+        let found = null;
+        let promo = 'q';
+        if (typeof arg === 'string') {
+          const clean = arg.replace(/[+#]/g, '');
+          found = list.find(m => m.san.replace(/[+#]/g, '') === clean);
+        } else if (arg && arg.from && arg.to) {
+          promo = arg.promotion || 'q';
+          found = list.find(m => m.from === arg.from && m.to === arg.to);
         }
-        if (!chosen) return null;
-
-        history.push(JSON.stringify({ grid, turnColor }));
-        const piece = grid[chosen.from];
-        delete grid[chosen.from];
-        if (piece.type === 'p' && (chosen.to.endsWith('8') || chosen.to.endsWith('1'))) {
-          const promoType = (typeof m === 'object' && m.promotion) ? m.promotion : 'q';
-          piece.type = promoType;
-          chosen.san += '=' + promoType.toUpperCase();
+        if (!found) return null;
+        const snap = applyRawMove(found, promo);
+        let finalSan = found.san;
+        if (found.piece === 'p' && (found.to.endsWith('8') || found.to.endsWith('1'))) {
+          finalSan = finalSan.replace('=Q', '=' + promo.toUpperCase());
         }
-        if (chosen.san === 'O-O') { const row = chosen.from.charAt(1); grid['f' + row] = grid['h' + row]; delete grid['h' + row]; }
-        if (chosen.san === 'O-O-O') { const row = chosen.from.charAt(1); grid['d' + row] = grid['a' + row]; delete grid['a' + row]; }
-        grid[chosen.to] = piece;
-        turnColor = turnColor === 'w' ? 'b' : 'w';
-
-        if (isKingInCheck(grid, turnColor)) {
-          chosen.san += getAllLegalMoves().length === 0 ? '#' : '+';
+        if (isKingAttacked(turnColor)) {
+          finalSan += generateLegalMoves().length === 0 ? '#' : '+';
         }
-        return chosen;
+        const res = { ...found, san: finalSan };
+        history.push({ snap, move: res });
+        return res;
       },
       undo: () => {
-        if (!history.length) return null;
-        const prev = JSON.parse(history.pop());
-        grid = prev.grid; turnColor = prev.turnColor;
+        const last = history.pop();
+        if (!last) return null;
+        grid = last.snap.grid;
+        turnColor = last.snap.turnColor;
+        return last.move;
       },
-      in_check: () => isKingInCheck(grid, turnColor),
-      in_checkmate: () => isKingInCheck(grid, turnColor) && getAllLegalMoves().length === 0,
-      game_over: () => getAllLegalMoves().length === 0
+      history: () => history.map(h => h.move.san),
+      in_check: () => isKingAttacked(turnColor),
+      in_checkmate: () => isKingAttacked(turnColor) && generateLegalMoves().length === 0,
+      game_over: () => generateLegalMoves().length === 0 || Object.keys(grid).length <= 2
     };
   };
+/* 🔴🔴🔴 6.1А ЧАСТЬ — КОНЕЦ 🔴🔴🔴 */
 
-  let soundEnabled = true;
-  let pendingPromoMove = null;
-
-  // Умная озвучка: берет ТОЛЬКО живые нейронные голоса (Natural / Online / Google), без системных роботов
-  function speakCoach(text, trainer) {
-    if (!soundEnabled) return;
-    playNotifyPop();
-    if (!('speechSynthesis' in window) || !text) return;
-
-    const allVoices = window.speechSynthesis.getVoices().filter(v => v.lang.includes('ru'));
-    const naturalVoices = allVoices.filter(v => /natural|online|google|svetlana|dmitry|dariya/i.test(v.name));
-    if (naturalVoices.length === 0) return; // Если живого нейронного голоса нет — старого робота не включаем
-
-    window.speechSynthesis.cancel();
-    const cleanText = text.replace(/[⚔️🏛️⚡🛡️🎉🏆⚠️👆]/g, '');
-    const utter = new SpeechSynthesisUtterance(cleanText);
-    utter.lang = 'ru-RU';
-
-    const femVoice = naturalVoices.find(v => /svetlana|dariya|female|google/i.test(v.name));
-    const maleVoice = naturalVoices.find(v => /dmitry|male/i.test(v.name));
-    utter.voice = (trainer?.gender === 'f' ? femVoice : maleVoice) || naturalVoices.at(0);
-
-    // Индивидуальный тембр и скорость для каждого из 5 тренеров
-    const voiceProfiles = {
-      alice: { pitch: 1.08, rate: 1.02 },
-      victor: { pitch: 0.96, rate: 1.0 },
-      elena: { pitch: 1.0, rate: 1.04 },
-      artur: { pitch: 0.9, rate: 1.06 },
-      mark: { pitch: 0.84, rate: 0.96 }
+/* 🔴🔴🔴 6.1Б ЧАСТЬ — НАЧАЛО (ОБЩИЙ СПИСОК ИГРОКОВ И СИНХРОНИЗАЦИЯ ПРОФИЛЕЙ) 🔴🔴🔴 */
+  function syncUserToCloud() {
+    if (!user) return;
+    const payload = {
+      username: user.username,
+      elo: user.elo || 600,
+      arenaElo: user.arenaElo || 800,
+      completedCount: (user.completed || []).length,
+      preferredStyle: user.preferredStyle || 'attack',
+      avatar: user.avatar || '♟️',
+      flag: user.flag || '🇩🇪',
+      lastSeen: Date.now()
     };
-    const prof = voiceProfiles[trainer?.id] || { pitch: 1.0, rate: 1.0 };
-    utter.pitch = prof.pitch;
-    utter.rate = prof.rate;
-    window.speechSynthesis.speak(utter);
+    onlinePeers[user.username] = payload;
+    const cached = JSON.parse(localStorage.getItem('chessstyle_global_cache') || '{}');
+    cached[user.username] = payload;
+    localStorage.setItem('chessstyle_global_cache', JSON.stringify(cached));
+
+    if (typeof mqttPublish === 'function') {
+      mqttPublish(MQTT_PREFIX + "players/" + encodeURIComponent(user.username), payload, true);
+    }
   }
 
-  function playNotifyPop() {
-    try {
-      const ctx = new (window.AudioContext || window.webkitAudioContext)();
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(520, ctx.currentTime);
-      osc.frequency.exponentialRampToValueAtTime(780, ctx.currentTime + 0.05);
-      gain.gain.setValueAtTime(0.06, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.06);
-      osc.connect(gain); gain.connect(ctx.destination);
-      osc.start(); osc.stop(ctx.currentTime + 0.06);
-    } catch (e) {}
+  function loadGlobalPlayers(forceRefresh = false) {
+    syncUserToCloud();
+    const cached = JSON.parse(localStorage.getItem('chessstyle_global_cache') || '{}');
+    Object.values(cached).forEach(p => {
+      if (p && p.username && !onlinePeers[p.username]) onlinePeers[p.username] = p;
+    });
+    const localUsers = JSON.parse(localStorage.getItem('chessstyle_accounts') || '{}');
+    Object.values(localUsers).forEach(u => {
+      if (u && u.username && !onlinePeers[u.username]) {
+        onlinePeers[u.username] = {
+          username: u.username, elo: u.elo || 600, arenaElo: u.arenaElo || 800,
+          completedCount: (u.completed || []).length, preferredStyle: u.preferredStyle || 'attack',
+          avatar: u.avatar || '♟️', flag: u.flag || '🇩🇪', lastSeen: 0
+        };
+      }
+    });
+    renderPlayersTable();
   }
 
-  function playMoveSound(isCapture) {
-    if (!soundEnabled) return;
-    try {
-      const ctx = new (window.AudioContext || window.webkitAudioContext)();
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = isCapture ? 'triangle' : 'sine';
-      osc.frequency.setValueAtTime(isCapture ? 160 : 280, ctx.currentTime);
-      osc.frequency.exponentialRampToValueAtTime(55, ctx.currentTime + 0.07);
-      gain.gain.setValueAtTime(0.22, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.08);
-      osc.connect(gain); gain.connect(ctx.destination);
-      osc.start(); osc.stop(ctx.currentTime + 0.08);
-    } catch (e) {}
-  }
+  function renderPlayersTable() {
+    const listEl = document.getElementById('globalPlayersList');
+    if (!listEl) return;
+    const styleNames = { attack: '⚔️ Атакующий', positional: '🏛️ Позиционный', tactics: '⚡ Тактик', defense: '🛡️ Защитник' };
+    const players = Object.values(onlinePeers).sort((a, b) => (b.arenaElo || b.elo || 600) - (a.arenaElo || a.elo || 600));
+    const s = typeof getSocialStore === 'function' ? getSocialStore() : { friends: [] };
 
-  let user = null;
-  let currentLevelTab = 1;
-  let game = new Chess();
-  let selectedSq = null;
-  let lastMoveSquares = [];
-  let wsMode = 'lesson';
-  let activeLesson = null;
-  let activeTrainer = TRAINERS.alice;
-  let lessonPhase = 'theory';
-  let stepIdx = 0;
-  let playerColor = 'w';
-  let sparringMovesCount = 0;
-  let calScore = 0;
-  let boardFlipped = false;
+    if (players.length === 0) {
+      listEl.innerHTML = `<div class="card" style="color:#aaa; text-align:center;">Пока нет других игроков в сети.</div>`;
+      return;
+    }
+
+    listEl.innerHTML = players.map((p, idx) => {
+      const isMe = user && p.username === user.username;
+      const isOnline = p.lastSeen && (Date.now() - p.lastSeen < 120000);
+      const isFriend = s.friends.includes(p.username);
+      let actionBtn = isMe
+        ? `<span style="font-size:12px; color:#81b64c; font-weight:700;">Это вы</span>`
+        : isFriend
+          ? `<button class="btn-secondary" style="padding:6px 12px; font-size:12px;" onclick="switchView('friends'); openChatWith('${p.username}')">💬 Чат / Вызов</button>`
+          : `<button class="btn-primary" style="padding:6px 12px; font-size:12px;" onclick="sendFriendRequest('${p.username}')">➕ В друзья</button>`;
+
+      return `
+        <div class="card" style="display:flex; justify-content:space-between; align-items:center; padding:14px 18px; flex-wrap:wrap; gap:10px;">
+          <div style="display:flex; align-items:center; gap:12px;">
+            <span style="font-weight:800; color:#888; width:24px;">#${idx + 1}</span>
+            <span style="font-size:26px;">${p.avatar || '♟️'}</span>
+            <div>
+              <div style="font-weight:700; font-size:15px;">${p.username} ${p.flag || '🌍'} <span style="font-size:11px; color:${isOnline ? '#81b64c' : '#888'};">${isOnline ? '● В сети' : '○ Офлайн'}</span></div>
+              <div style="font-size:12px; color:#aaa;">${styleNames[p.preferredStyle] || '⚔️ Игрок'} • Уроков: ${p.completedCount || 0}/1000</div>
+            </div>
+          </div>
+          <div style="display:flex; align-items:center; gap:14px;">
+            <div style="text-align:right;">
+              <div style="font-size:13px; color:#38bdf8; font-weight:800;">⚔️ ${p.arenaElo || 800} Elo</div>
+              <div style="font-size:11px; color:#81b64c;">📚 ${p.elo || 600} Elo</div>
+            </div>
+            ${actionBtn}
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
 /* 🔴🔴🔴 6.1Б ЧАСТЬ — КОНЕЦ 🔴🔴🔴 */
+
 /* 🔴🔴🔴 6.2А-1 ЧАСТЬ — НАЧАЛО (ЕДИНЫЙ MQTT СЕРВЕР И ТОЧНЫЙ РАЗБОР ПАКЕТОВ) 🔴🔴🔴 */
   const MQTT_PREFIX = "chessstyle_academy_v4/";
   const MQTT_BROKER_URL = "wss://test.mosquitto.org:8081/mqtt";
@@ -2817,7 +2847,7 @@ const DETAILED_LESSONS = {
 /* 🔴🔴🔴 9А ЧАСТЬ — КОНЕЦ 🔴🔴🔴 */
 
 
-/* 🔴🔴🔴 9Б ЧАСТЬ — НАЧАЛО (ДВИЖОК, РЕЙТИНГ АРЕНЫ И ЭКРАН АНАЛИЗА ПАРТИИ) 🔴🔴🔴 */
+/* 🔴🔴🔴 9Б-1 ЧАСТЬ — НАЧАЛО (ДВИЖОК, РЕЙТИНГ АРЕНЫ И ИТОГИ ПАРТИИ) 🔴🔴🔴 */
   function makeBotMove() {
     if (game.game_over()) return;
     const moves = game.moves({ verbose: true });
@@ -2964,7 +2994,8 @@ const DETAILED_LESSONS = {
       <button class="btn-secondary" style="width:100%" onclick="switchView('bots')">Выбрать другого тренера</button>
     `;
   }
-
+/* 🔴🔴🔴 9Б-1 ЧАСТЬ — КОНЕЦ 🔴🔴🔴 */
+/* 🔴🔴🔴 9Б-2 ЧАСТЬ — НАЧАЛО (ЭКРАН АНАЛИЗА ПАРТИИ, ЗАПИСЬ ХОДОВ И ЗАВЕРШЕНИЕ ФАЙЛА) 🔴🔴🔴 */
   let analysisStepIdx = 0;
 
   function openGameAnalysis() {
@@ -3022,7 +3053,6 @@ const DETAILED_LESSONS = {
     ['pillTheory', 'pillPuzzles', 'pillSparring'].forEach(id => document.getElementById(id).classList.remove('active'));
     document.getElementById(activeId).classList.add('active');
   }
-
   function addMoveToNotation(san, isPlayer, badge = '') {
     const box = document.getElementById('moveListBox');
     const moveIdx = gameHistoryLog.length - 1;
@@ -3051,5 +3081,3 @@ const DETAILED_LESSONS = {
 </script>
 </body>
 </html>
-<!-- 🔴🔴🔴 9Б ЧАСТЬ — КОНЕЦ (ФАЙЛ ПОЛНОСТЬЮ ЗАВЕРШЕН) 🔴🔴🔴 -->
-6
